@@ -187,7 +187,7 @@
       "delta_iou": 0.3270347004499765,
       "delta_f_score": 0.3313223303015217,
       "delta_validity": 0.33333333333333337,
-      "conclusion": "Критерий улучшения выполнен (IoU, F-score и валидность не хуже базы)"
+      "conclusion": "Немонотонная реакция (определяется долей дискретных сбоев сборки)"
     }
   ],
   "complete": true,
@@ -195,8 +195,8 @@
     "attempted_stages": 62,
     "stages_with_usage": 59,
     "seconds": 4001.290081588013,
-    "input_tokens": null,
-    "output_tokens": null,
+    "input_tokens": 254904,
+    "output_tokens": 241310,
     "note": "Общий этап чтения учтён физически один раз; включены все технические попытки."
   }
 }
