@@ -1,0 +1,14 @@
+# Уровень 1 проверки устойчивости к шуму: умеренный скан-шум σ=25 на маршруте passport_only.
+pipeline: passport_only
+role: robustness
+label: 01 · Шум σ=25
+description: PNG (гауссов шум σ=25) → паспорт → рецепт → STL (построитель без PNG)
+hypothesis: >
+  Умеренный гауссов шум яркости (σ=25 из 255, seed=20261128) не разрушает крупные размерные
+  числа и контуры разрезов, поэтому IoU и F-score остаются близкими к чистому чертежу (σ=0).
+prompts:
+  passport: prompts/drawing_passport.md
+  builder: prompts/cad_builder.md
+perturbation:
+  gaussian_noise_std: 25.0
+  seed: 20261128

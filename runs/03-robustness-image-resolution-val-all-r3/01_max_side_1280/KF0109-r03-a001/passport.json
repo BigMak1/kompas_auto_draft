@@ -1,0 +1,503 @@
+{
+  "schema_version": "drawing-passport-2",
+  "views": [
+    {
+      "id": "v1",
+      "label": "Продольный разрез",
+      "kind": "section",
+      "description": "Плоскость YZ; +Z вправо, +Y вверх. Левый торец — база Z=0; правый — со стороны большего отверстия."
+    },
+    {
+      "id": "v2",
+      "label": "Левое торцевое сечение",
+      "kind": "section",
+      "description": "Взгляд со стороны Z=0 вдоль +Z; +Y вверх, +X влево. Показан узкий паз."
+    },
+    {
+      "id": "v3",
+      "label": "Правое торцевое сечение",
+      "kind": "section",
+      "description": "Взгляд с правого торца вдоль −Z; +Y вверх, +X вправо. Показан широкий паз."
+    },
+    {
+      "id": "v4",
+      "label": "Размерные примечания под разрезом",
+      "kind": "other",
+      "description": "Уточнения конуса, фасок и пазов. Таблицы геометрических параметров нет."
+    }
+  ],
+  "coordinates": {
+    "origin": "Центр левого торца продольного разреза; XY=(0,0), Z=0.",
+    "axis_z": "Ось втулки; +Z вправо по разрезу, от меньшего отверстия к большему. Глубины слева отсчитываются от Z=0 вдоль +Z; справа — от правого торца вдоль −Z. +Y направлен к обоим пазам.",
+    "front_view_id": "v1",
+    "status": "observed"
+  },
+  "features": [
+    {
+      "id": "f1",
+      "kind": "outer_cylinder",
+      "description": "Наружная цилиндрическая поверхность втулки.",
+      "view_ids": [
+        "v1"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f2",
+      "kind": "conical_bore",
+      "description": "Левая полость, сужающаяся вдоль +Z; диаметр на торце задан теоретически. Её ось обозначена базой Б.",
+      "view_ids": [
+        "v1",
+        "v2",
+        "v4"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f3",
+      "kind": "annular_relief",
+      "description": "Внутренняя цилиндрическая расточка между левой и правой полостями.",
+      "view_ids": [
+        "v1"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f4",
+      "kind": "cylindrical_bore",
+      "description": "Правая цилиндрическая полость; её ось обозначена базой А.",
+      "view_ids": [
+        "v1",
+        "v3"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f5",
+      "kind": "conical_entry_chamfer",
+      "description": "Фаска входа левой полости от базового торца.",
+      "view_ids": [
+        "v1",
+        "v4"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f6",
+      "kind": "chamfer_group",
+      "description": "Фаски обоих наружных торцов и входа правой полости.",
+      "view_ids": [
+        "v1",
+        "v4"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f7",
+      "kind": "internal_keyway",
+      "description": "Левый продольный паз, открытый на базовом торце; направлен к +Y, середина в YZ.",
+      "view_ids": [
+        "v1",
+        "v2",
+        "v4"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f8",
+      "kind": "internal_keyway",
+      "description": "Правый продольный паз, открытый на правом торце; направлен к +Y, середина в YZ.",
+      "view_ids": [
+        "v1",
+        "v3",
+        "v4"
+      ],
+      "status": "observed"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "d1",
+      "name": "Наружный диаметр",
+      "raw": "⌀50",
+      "value": 50.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f1",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d2",
+      "name": "Общая длина",
+      "raw": "95",
+      "value": 95.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f1",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d3",
+      "name": "Глубина левой полости от Z=0",
+      "raw": "40",
+      "value": 40.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f2",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d4",
+      "name": "Осевая ширина средней расточки",
+      "raw": "12",
+      "value": 12.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f3",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d5",
+      "name": "Глубина правой полости от правого торца",
+      "raw": "43",
+      "value": 43.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f4",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d6",
+      "name": "Диаметр средней расточки",
+      "raw": "⌀42",
+      "value": 42.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f3",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d7",
+      "name": "Теоретический диаметр левой полости на базовом торце",
+      "raw": "⌀24,5H7 (+0,021)",
+      "value": 24.5,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f2",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d8",
+      "name": "Диаметр конца левого конуса",
+      "raw": "D20,6",
+      "value": 20.6,
+      "unit": "mm",
+      "view_id": "v4",
+      "feature_id": "f2",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d9",
+      "name": "Диаметр правой полости",
+      "raw": "⌀32H7 (+0,025)",
+      "value": 32.0,
+      "unit": "mm",
+      "view_id": "v3",
+      "feature_id": "f4",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d10",
+      "name": "Ширина левого паза",
+      "raw": "5JS9(±0,015)",
+      "value": 5.0,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f7",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d11",
+      "name": "Размер от противоположной образующей отверстия до дна левого паза",
+      "raw": "28,025⁺⁰,¹",
+      "value": 28.025,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f7",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d12",
+      "name": "Радиус сопряжений левого паза",
+      "raw": "R0,25",
+      "value": 0.25,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f7",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d13",
+      "name": "Ширина правого паза",
+      "raw": "10JS9(±0,018)",
+      "value": 10.0,
+      "unit": "mm",
+      "view_id": "v3",
+      "feature_id": "f8",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d14",
+      "name": "Размер от противоположной образующей отверстия до дна правого паза",
+      "raw": "35,3⁺⁰,²",
+      "value": 35.3,
+      "unit": "mm",
+      "view_id": "v3",
+      "feature_id": "f8",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d15",
+      "name": "Радиус сопряжений правого паза",
+      "raw": "R0,4",
+      "value": 0.4,
+      "unit": "mm",
+      "view_id": "v3",
+      "feature_id": "f8",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d16",
+      "name": "Координата Y дна левого паза",
+      "raw": "Дно левого паза: 15,775 от оси (28,025 - 24,5/2); R0,25.",
+      "value": 15.775,
+      "unit": "mm",
+      "view_id": "v4",
+      "feature_id": "f7",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d17",
+      "name": "Координата Y дна правого паза",
+      "raw": "Положение дна правого паза: 19,3 от оси; R0,4.",
+      "value": 19.3,
+      "unit": "mm",
+      "view_id": "v4",
+      "feature_id": "f8",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d18",
+      "name": "Диаметр левой фаски на базовом торце",
+      "raw": "D26,5975",
+      "value": 26.5975,
+      "unit": "mm",
+      "view_id": "v4",
+      "feature_id": "f5",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d19",
+      "name": "Диаметр внутреннего конца левой фаски",
+      "raw": "D24,4025",
+      "value": 24.4025,
+      "unit": "mm",
+      "view_id": "v4",
+      "feature_id": "f5",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d20",
+      "name": "Глубина левой фаски от Z=0",
+      "raw": "на глубине 1",
+      "value": 1.0,
+      "unit": "mm",
+      "view_id": "v4",
+      "feature_id": "f5",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d21",
+      "name": "Размер катета наружных фасок и правого входа",
+      "raw": "Наружные фаски и правый вход: 1x45°.",
+      "value": 1.0,
+      "unit": "mm",
+      "view_id": "v4",
+      "feature_id": "f6",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d22",
+      "name": "Угол наружных фасок и правого входа",
+      "raw": "1x45°",
+      "value": 45.0,
+      "unit": "degree",
+      "view_id": "v4",
+      "feature_id": "f6",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d23",
+      "name": "Допуск симметричности левого паза относительно базы Б",
+      "raw": "≡ | T/2 0,012 | Б",
+      "value": 0.012,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f7",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d24",
+      "name": "Допуск симметричности правого паза относительно базы А",
+      "raw": "≡ | T/2 0,016 | А",
+      "value": 0.016,
+      "unit": "mm",
+      "view_id": "v3",
+      "feature_id": "f8",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d25",
+      "name": "Длина левого паза от базового торца",
+      "raw": "левый длиной 40",
+      "value": 40.0,
+      "unit": "mm",
+      "view_id": "v4",
+      "feature_id": "f7",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d26",
+      "name": "Длина правого паза от правого торца",
+      "raw": "правый длиной 43",
+      "value": 43.0,
+      "unit": "mm",
+      "view_id": "v4",
+      "feature_id": "f8",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d27",
+      "name": "Количество фасок группы",
+      "raw": null,
+      "value": 3.0,
+      "unit": "count",
+      "view_id": "v1",
+      "feature_id": "f6",
+      "reading_status": "hypothesis",
+      "binding_status": "observed"
+    }
+  ],
+  "relations": [
+    {
+      "feature_ids": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5"
+      ],
+      "description": "Поверхности соосны Z.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "description": "Последовательность вдоль +Z: конус, средняя расточка, правая цилиндрическая полость; осевые размеры образуют общую длину.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f2",
+        "f5"
+      ],
+      "description": "Левая фаска заменяет входную часть теоретического конуса и заканчивается на нём.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f2",
+        "f7",
+        "f3"
+      ],
+      "description": "Левый паз проходит от Z=0 до средней расточки; его конец совпадает с концом левой полости.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f4",
+        "f8",
+        "f3"
+      ],
+      "description": "Правый паз проходит от правого торца до средней расточки; его конец совпадает с внутренним концом правой полости.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f7",
+        "f8"
+      ],
+      "description": "Плоскости симметрии пазов совпадают с YZ; дно каждого паза расположено со стороны +Y.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f2",
+        "f7"
+      ],
+      "description": "База Б относится к левой полости; относительно неё задана симметричность узкого паза.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f4",
+        "f8"
+      ],
+      "description": "База А относится к правой полости; относительно неё задана симметричность широкого паза.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f1",
+        "f4",
+        "f6"
+      ],
+      "description": "Общее указание фасок распространяется на наружные торцевые кромки и правую входную кромку отверстия.",
+      "status": "observed"
+    }
+  ],
+  "general_notes": [],
+  "unresolved": [
+    "Отдельные радиусы или фаски переходов к средней расточке не заданы.",
+    "Частные формы осевого окончания пазов у средней расточки отдельно не показаны."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "pair_id": "KF0111",
+  "repeat": 1,
+  "variant": "01_max_side_1280",
+  "kind": "route",
+  "status": "failed",
+  "stage": "reading",
+  "input": {
+    "name": "KF0111.png",
+    "sha256": "63e8aff0345337bed1e46036f33cee4b9a77ce07ac54118568669cc389b946c1",
+    "original_bytes": 109923,
+    "original_size": [
+      2487,
+      1761
+    ],
+    "sent_size": [
+      1280,
+      906
+    ],
+    "mode": "RGB",
+    "perturbation": {
+      "max_side_override": 1280,
+      "gaussian_noise_std": 0.0,
+      "jpeg_quality": null,
+      "seed": 20261128
+    },
+    "sent_bytes": 213361,
+    "sent_sha256": "6c2e022b279695bbcda2f63502d28517e36f9d29a35339cbd93ad39b31cb7cc8",
+    "resized": true
+  },
+  "orientation": "Ось наружного цилиндра вала совпадает с Z, её центр в XY — (0, 0). База Z=0 — левый торец продольного вида, рядом с парой меньших сегментных пазов. +Z идёт вправо по этому виду, к одиночному большому сегментному пазу. Большой паз направлен к +Y; его середина лежит в плоскости YZ. Два меньших паза находятся со сторон +Y и -Y, как показано на продольном виде и нижнем торцевом сечении.",
+  "seconds": 46.22275520898984,
+  "cad_builds": 0,
+  "usage": {
+    "input_tokens": 3653,
+    "output_tokens": 2918
+  },
+  "trace_id": "tr-c0ae1b219e0cee62563a23544e9c18d2",
+  "reading_path": "readings/KF0111-r01-passport-6c2e022b27-a001",
+  "reading_sha256": "2a6afafa9518290c795a70e4e0c0d73d7a6ed59372691b67b85bb78925a08479",
+  "reading_trace_id": "tr-df9f2e6feaaeb1603009c97e56fc0421",
+  "failure_kind": "generation",
+  "error": {
+    "stage": "проверка схемы ответа",
+    "type": "ValidationError",
+    "message": "1 validation error for Passport\nrelations.1.feature_ids.0\n  Отсутствующий вид или элемент: f3 love? [type=passport_reference, input_value=None, input_type=NoneType]",
+    "validation": [
+      {
+        "type": "passport_reference",
+        "loc": [
+          "relations",
+          1,
+          "feature_ids",
+          0
+        ],
+        "msg": "Отсутствующий вид или элемент: f3 love?"
+      }
+    ],
+    "causes": [],
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/src/llm/client.py\", line 48, in diagnose_output\n    output_type.model_validate(value)\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/.venv/lib/python3.12/site-packages/pydantic/main.py\", line 792, in model_validate\n    return cls.__pydantic_validator__.validate_python(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npydantic_core._pydantic_core.ValidationError: 1 validation error for Passport\nrelations.1.feature_ids.0\n  Отсутствующий вид или элемент: f3 love? [type=passport_reference, input_value=None, input_type=NoneType]\n",
+    "code": "invalid_references",
+    "summary": "relations.1.feature_ids.0: Отсутствующий вид или элемент: f3 love?",
+    "sdk_error": {
+      "stage": "ответ LLM / проверка схемы",
+      "type": "ModelBehaviorError",
+      "message": "Invalid JSON when parsing model output",
+      "causes": [],
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/src/llm/client.py\", line 124, in request\n    result = await asyncio.wait_for(\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mkonovalov/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/.venv/lib/python3.12/site-packages/agents/run.py\", line 383, in run\n    _raise_data_redacted_error(redacted_error)\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/.venv/lib/python3.12/site-packages/agents/exceptions.py\", line 316, in _raise_data_redacted_error\n    raise error from None\nagents.exceptions.ModelBehaviorError: Invalid JSON when parsing model output\n",
+      "code": "model_output"
+    },
+    "request_id": "req_c2df1cf82055476a87e5d5af35d0000e",
+    "status_code": 200
+  },
+  "error_source": "readings/KF0111-r01-passport-6c2e022b27-a001",
+  "failure_reason": null,
+  "files": {
+    "run.log": "80b5128ea1875e0e1d187c03674452393f3c80e132c441dcdead5ec0f9a274aa"
+  }
+}

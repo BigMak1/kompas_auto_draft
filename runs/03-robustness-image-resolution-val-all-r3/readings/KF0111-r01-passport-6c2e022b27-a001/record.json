@@ -1,0 +1,97 @@
+{
+  "kind": "reading",
+  "stage": "passport",
+  "stage_key": "passport-6c2e022b27",
+  "pair_id": "KF0111",
+  "repeat": 1,
+  "status": "failed",
+  "input": {
+    "name": "KF0111.png",
+    "sha256": "63e8aff0345337bed1e46036f33cee4b9a77ce07ac54118568669cc389b946c1",
+    "original_bytes": 109923,
+    "original_size": [
+      2487,
+      1761
+    ],
+    "sent_size": [
+      1280,
+      906
+    ],
+    "mode": "RGB",
+    "perturbation": {
+      "max_side_override": 1280,
+      "gaussian_noise_std": 0.0,
+      "jpeg_quality": null,
+      "seed": 20261128
+    },
+    "sent_bytes": 213361,
+    "sent_sha256": "6c2e022b279695bbcda2f63502d28517e36f9d29a35339cbd93ad39b31cb7cc8",
+    "resized": true
+  },
+  "orientation": "Ось наружного цилиндра вала совпадает с Z, её центр в XY — (0, 0). База Z=0 — левый торец продольного вида, рядом с парой меньших сегментных пазов. +Z идёт вправо по этому виду, к одиночному большому сегментному пазу. Большой паз направлен к +Y; его середина лежит в плоскости YZ. Два меньших паза находятся со сторон +Y и -Y, как показано на продольном виде и нижнем торцевом сечении.",
+  "usage": {
+    "input_tokens": 3653,
+    "input_tokens_details": {
+      "cache_write_tokens": 3650,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 3650
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 2918,
+    "output_tokens_details": {
+      "reasoning_tokens": 1034
+    },
+    "total_tokens": 6571
+  },
+  "http_responses": 1,
+  "request_id": "req_c2df1cf82055476a87e5d5af35d0000e",
+  "http_status": 200,
+  "response_id": "resp_05f42f0d4675bf8a016b0aae8e7abc87d2ac24980b81f41f9d",
+  "response_status": "completed",
+  "returned_model": "gpt-6.1-sol",
+  "api_error": null,
+  "incomplete_details": null,
+  "failure_kind": "generation",
+  "error": {
+    "stage": "проверка схемы ответа",
+    "type": "ValidationError",
+    "message": "1 validation error for Passport\nrelations.1.feature_ids.0\n  Отсутствующий вид или элемент: f3 love? [type=passport_reference, input_value=None, input_type=NoneType]",
+    "validation": [
+      {
+        "type": "passport_reference",
+        "loc": [
+          "relations",
+          1,
+          "feature_ids",
+          0
+        ],
+        "msg": "Отсутствующий вид или элемент: f3 love?"
+      }
+    ],
+    "causes": [],
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/src/llm/client.py\", line 48, in diagnose_output\n    output_type.model_validate(value)\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/.venv/lib/python3.12/site-packages/pydantic/main.py\", line 792, in model_validate\n    return cls.__pydantic_validator__.validate_python(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npydantic_core._pydantic_core.ValidationError: 1 validation error for Passport\nrelations.1.feature_ids.0\n  Отсутствующий вид или элемент: f3 love? [type=passport_reference, input_value=None, input_type=NoneType]\n",
+    "code": "invalid_references",
+    "summary": "relations.1.feature_ids.0: Отсутствующий вид или элемент: f3 love?",
+    "sdk_error": {
+      "stage": "ответ LLM / проверка схемы",
+      "type": "ModelBehaviorError",
+      "message": "Invalid JSON when parsing model output",
+      "causes": [],
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/src/llm/client.py\", line 124, in request\n    result = await asyncio.wait_for(\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mkonovalov/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/.venv/lib/python3.12/site-packages/agents/run.py\", line 383, in run\n    _raise_data_redacted_error(redacted_error)\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/.venv/lib/python3.12/site-packages/agents/exceptions.py\", line 316, in _raise_data_redacted_error\n    raise error from None\nagents.exceptions.ModelBehaviorError: Invalid JSON when parsing model output\n",
+      "code": "model_output"
+    },
+    "request_id": "req_c2df1cf82055476a87e5d5af35d0000e",
+    "status_code": 200
+  },
+  "seconds": 46.22260470899346,
+  "trace_id": "tr-df9f2e6feaaeb1603009c97e56fc0421",
+  "files": {
+    "debug/error.log": "7acae1287991273e76543d4544eb1902ba5c31f3a51b2d56ae71676176247419",
+    "debug/request.json": "159e444b36cb62bafca7ac90df5f46a75083f0407c56f39d9986042ead8a69d2",
+    "debug/response.json": "07d58b914155b723b08697b5c2868cd2cdd0f5ea5749f162a8622fe73a8fbb49",
+    "debug/stage.json": "5c055af6afbf313731f4cbade5f792e4113c5326c7aa01c2b393188ae6a51765",
+    "run.log": "e7014fe03618a64244f7bf0665021dff1a1180295b0cfe14cdb1744e74c7e9e6"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "pair_id": "KF0107",
+  "repeat": 3,
+  "variant": "02_noise_sigma60",
+  "kind": "route",
+  "status": "success",
+  "stage": "cad",
+  "input": {
+    "name": "KF0107.png",
+    "sha256": "f973b0f1c0c335abe7f0f0de9b4048d5696fa6681e60e5e6056109c94fa17f6c",
+    "original_bytes": 112635,
+    "original_size": [
+      2487,
+      1761
+    ],
+    "sent_size": [
+      2487,
+      1761
+    ],
+    "mode": "RGB",
+    "perturbation": {
+      "max_side_override": null,
+      "gaussian_noise_std": 60.0,
+      "jpeg_quality": null,
+      "seed": 20261128
+    },
+    "sent_bytes": 8543616,
+    "sent_sha256": "bbd1c88aa28917fe013aec75c654d407e5f703c26921b6d00cbd47ab15286eed",
+    "resized": false
+  },
+  "orientation": "Ось втулки совпадает с Z, её центр в XY — (0, 0). База Z=0 — левый торец продольного разреза, со стороны внутренней левой резьбы; +Z идёт вправо по разрезу. Продольный внутренний шпоночный паз, показанный сверху торцевого сечения справа, направлен к +Y; его середина лежит в плоскости YZ.",
+  "seconds": 132.58317616700515,
+  "cad_builds": 1,
+  "usage": {
+    "input_tokens": 10458,
+    "output_tokens": 7994
+  },
+  "trace_id": "tr-4fd1bcaf30351c35c8b746504760f54a",
+  "reading_path": "readings/KF0107-r03-passport-bbd1c88aa2-a001",
+  "reading_sha256": "b803683cc2939734e5e479fbf6667ce89d70e4612b9adf7fb149eb6a097b30e5",
+  "reading_trace_id": "tr-9f7eaa6cd886400ab1e501d7935a427e",
+  "llm_started": true,
+  "llm": {
+    "status": "success",
+    "usage": {
+      "input_tokens": 5253,
+      "input_tokens_details": {
+        "cache_write_tokens": 5250,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 5250
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 3108,
+      "output_tokens_details": {
+        "reasoning_tokens": 1034
+      },
+      "total_tokens": 8361
+    },
+    "http_responses": 1,
+    "request_id": "req_9f85790fc8974669b405be309725d679",
+    "http_status": 200,
+    "response_id": "resp_0654456b3ee56d27016b0aa99ea03c87d2b70195f96611968e",
+    "response_status": "completed",
+    "returned_model": "gpt-6.1-sol",
+    "api_error": null,
+    "incomplete_details": null,
+    "seconds": 48.80534600000101,
+    "trace_id": "tr-4fd1bcaf30351c35c8b746504760f54a"
+  },
+  "cad": {
+    "solid_valid": true,
+    "body_count": 1,
+    "operations": 44,
+    "noop_steps": [],
+    "volume_mm3": 99555.65694703486,
+    "bounds_mm": [
+      [
+        -19.0,
+        -19.0,
+        0.0
+      ],
+      [
+        19.0,
+        19.0,
+        133.0
+      ]
+    ],
+    "triangles": 41148,
+    "files": {
+      "model.stl": "a5b5209792be8d7e70ffbd2d06ce80223b847693cf3cc2bc9db66b62ad517170"
+    }
+  },
+  "files": {
+    "debug/cad/cad.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "debug/llm/request.json": "450bb88a74b418c6b8fa8bed95030a3d1179f2e4d0dbd963e4bddfb18eac9a07",
+    "debug/llm/response.json": "b868fc602472603700db435c7a27757a1fe990f30766d83fea9da6b9786c0ccc",
+    "debug/llm/stage.json": "42f8324c1fd8353f2179555ec0f619aed8c4bb2f630c8c6be412bf5177909b54",
+    "model.stl": "a5b5209792be8d7e70ffbd2d06ce80223b847693cf3cc2bc9db66b62ad517170",
+    "passport.json": "4b397de9225b6821262803351316ebd0f95807e580bf34a287cb165cd30b71f3",
+    "recipe.json": "e153f1d472aa001410c09b426c6dba8f326cb051089d074bbd40933c547a3c32",
+    "run.log": "b39c7fcccd53a91b883ee8295e787c894f131b66c8c4a138d22c2249b4fd3a38"
+  }
+}

@@ -44,8 +44,9 @@ verbosity = -1
 
 [tool.poe.tasks]
 help = { cmd = "poe --help", help = "Показать команды проекта" }
-exp = { cmd = "python -m src.experiments", envfile = { optional = [".env"] }, help = "Исследования: list | show | check | run | evaluate | report | sync | purge | build" }
+exp = { cmd = "python -m src.experiments", envfile = { optional = [".env"] }, help = "Исследования: list | show | check | run | evaluate | report | sync | purge | build | diagnose" }
 exp-check = { cmd = "python -m src.experiments check", help = "Проверить YAML, промпты и манифест датасета без API" }
+diagnose = { cmd = "python -m src.experiments diagnose", help = "Офлайн-сборка таблиц ошибок, срезов и графиков устойчивости ДЗ 3" }
 build = { cmd = "python -m src.experiments build", help = "Детерминированная пересборка STL из готового рецепта без LLM" }
 tracking = { cmd = "python -m src.tracking", help = "Запустить локальный MLflow UI (http://127.0.0.1:5000)" }
 lint = { cmd = "ruff check src tests", help = "Линт Python" }

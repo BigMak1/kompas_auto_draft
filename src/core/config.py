@@ -19,7 +19,7 @@ VARIANT_CONFIG_FILES = (
 SHARED_SECTIONS = ("agent", "reading", "cad", "evaluation")
 
 SafeName = Annotated[str, Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_-]*$")]
-VariantRole = Literal["baseline", "improvement", "ablation"]
+VariantRole = Literal["baseline", "improvement", "ablation", "robustness"]
 
 
 class StrictSettings(BaseModel):
@@ -65,6 +65,13 @@ class EvaluationSettings(StrictSettings):
     intersection_roundoff_relative: float = Field(gt=0, le=1e-4)
 
 
+class ImagePerturbation(StrictSettings):
+    max_side_override: int | None = Field(default=None, ge=128, le=4096)
+    gaussian_noise_std: float = Field(default=0.0, ge=0.0, le=128.0)
+    jpeg_quality: int | None = Field(default=None, ge=5, le=100)
+    seed: int = Field(default=20261128, ge=0)
+
+
 class VariantConfig(StrictSettings):
     pipeline: SafeName
     role: VariantRole
@@ -73,6 +80,7 @@ class VariantConfig(StrictSettings):
     description: str = ""
     hypothesis: str = ""
     prompts: dict[str, str] = Field(min_length=1)
+    perturbation: ImagePerturbation | None = None
 
     @model_validator(mode="after")
     def validate_prompts(self) -> Self:

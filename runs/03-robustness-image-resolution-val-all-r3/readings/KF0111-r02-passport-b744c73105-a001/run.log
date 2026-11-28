@@ -1,0 +1,5 @@
+2026-11-28 13:28:37,942  ВХОД       [KF0111 · чтение (passport-b744c73105) · r2] Читатель получает PNG и подсказку ориентации; результат — структурированный паспорт.
+2026-11-28 13:28:37,943  ЧТЕНИЕ     [KF0111 · чтение (passport-b744c73105) · r2] Отправляю один запрос; лимит 8192 выходных токенов.
+2026-11-28 13:28:47,980  ОТВЕТ      [KF0111 · чтение (passport-b744c73105) · r2] Этап завершён за 10.0 с; расход токенов API не вернул.
+2026-11-28 13:28:47,981  ОШИБКА     [KF0111 · чтение (passport-b744c73105) · r2] ответ LLM / проверка схемы. APIConnectionError: Connection error.
+2026-11-28 13:28:47,984  ПОДРОБНО   [KF0111 · чтение (passport-b744c73105) · r2] /Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/runs/03-robustness-image-resolution-val-all-r3/readings/KF0111-r02-passport-b744c73105-a001/debug/error.log

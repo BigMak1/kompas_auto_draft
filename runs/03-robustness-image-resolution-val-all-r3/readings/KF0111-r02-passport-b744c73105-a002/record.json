@@ -1,0 +1,65 @@
+{
+  "kind": "reading",
+  "stage": "passport",
+  "stage_key": "passport-b744c73105",
+  "pair_id": "KF0111",
+  "repeat": 2,
+  "status": "success",
+  "input": {
+    "name": "KF0111.png",
+    "sha256": "63e8aff0345337bed1e46036f33cee4b9a77ce07ac54118568669cc389b946c1",
+    "original_bytes": 109923,
+    "original_size": [
+      2487,
+      1761
+    ],
+    "sent_size": [
+      768,
+      544
+    ],
+    "mode": "RGB",
+    "perturbation": {
+      "max_side_override": 768,
+      "gaussian_noise_std": 0.0,
+      "jpeg_quality": null,
+      "seed": 20261128
+    },
+    "sent_bytes": 106871,
+    "sent_sha256": "b744c73105212e11155028ebc5b35776e016b187d77e46b96de25905a459624d",
+    "resized": true
+  },
+  "orientation": "Ось наружного цилиндра вала совпадает с Z, её центр в XY — (0, 0). База Z=0 — левый торец продольного вида, рядом с парой меньших сегментных пазов. +Z идёт вправо по этому виду, к одиночному большому сегментному пазу. Большой паз направлен к +Y; его середина лежит в плоскости YZ. Два меньших паза находятся со сторон +Y и -Y, как показано на продольном виде и нижнем торцевом сечении.",
+  "usage": {
+    "input_tokens": 2750,
+    "input_tokens_details": {
+      "cache_write_tokens": 2747,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 2747
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 3335,
+    "output_tokens_details": {
+      "reasoning_tokens": 1552
+    },
+    "total_tokens": 6085
+  },
+  "http_responses": 1,
+  "request_id": "req_6dbbb329e17c47a18e33cdf84f6fa9de",
+  "http_status": 200,
+  "response_id": "resp_0d90fce8a275bb79016b0ab00250dc87d29a6cbf6781927bd5",
+  "response_status": "completed",
+  "returned_model": "gpt-6.1-sol",
+  "api_error": null,
+  "incomplete_details": null,
+  "seconds": 54.33413808300247,
+  "trace_id": "tr-bd8c649d7c9b240c9110092430fdb3cf",
+  "files": {
+    "debug/request.json": "85ef143baa80748a36f3e6e6b3dd2bebf10d9da56136daa18a6547819674096e",
+    "debug/response.json": "dafdea31092ea79885508c370c6524afb4cf093874e7b9b81a4d0aaee33bd1ec",
+    "debug/stage.json": "326410b49210e735144cb0d17783cc863723bb182628f2e8e18021dd2692811d",
+    "passport.json": "86bb0fe6fa6e2355ccf70e363ae8bfeeef308b1a2c4359d622adcf3e6b90a1cb",
+    "run.log": "e68396141cfa1a44e60a5f7d41fee1427070963687520d8bf2a49b19c75d8ffb"
+  }
+}

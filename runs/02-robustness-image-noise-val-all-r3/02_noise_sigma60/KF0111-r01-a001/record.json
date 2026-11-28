@@ -1,0 +1,105 @@
+{
+  "pair_id": "KF0111",
+  "repeat": 1,
+  "variant": "02_noise_sigma60",
+  "kind": "route",
+  "status": "failed",
+  "stage": "reading",
+  "input": {
+    "name": "KF0111.png",
+    "sha256": "63e8aff0345337bed1e46036f33cee4b9a77ce07ac54118568669cc389b946c1",
+    "original_bytes": 109923,
+    "original_size": [
+      2487,
+      1761
+    ],
+    "sent_size": [
+      2487,
+      1761
+    ],
+    "mode": "RGB",
+    "perturbation": {
+      "max_side_override": null,
+      "gaussian_noise_std": 60.0,
+      "jpeg_quality": null,
+      "seed": 20261128
+    },
+    "sent_bytes": 8525261,
+    "sent_sha256": "0549b67a1d060cf88396dc36cd9e7abcd41e6f1cec5619dc19949e82490356a2",
+    "resized": false
+  },
+  "orientation": "Ось наружного цилиндра вала совпадает с Z, её центр в XY — (0, 0). База Z=0 — левый торец продольного вида, рядом с парой меньших сегментных пазов. +Z идёт вправо по этому виду, к одиночному большому сегментному пазу. Большой паз направлен к +Y; его середина лежит в плоскости YZ. Два меньших паза находятся со сторон +Y и -Y, как показано на продольном виде и нижнем торцевом сечении.",
+  "seconds": 55.04485670899885,
+  "cad_builds": 0,
+  "usage": {
+    "input_tokens": 5234,
+    "output_tokens": 2980
+  },
+  "trace_id": "tr-265cee53c715ff9ec2b91b80675f61f4",
+  "reading_path": "readings/KF0111-r01-passport-0549b67a1d-a001",
+  "reading_sha256": "ead28909565e72e8630e3512e0224cc289006a4d5c971c52d9ceccbe8de82b04",
+  "reading_trace_id": "tr-f3fed14be5e5373c2981fffe9b658c64",
+  "failure_kind": "generation",
+  "error": {
+    "stage": "проверка схемы ответа",
+    "type": "ValidationError",
+    "message": "4 validation errors for Passport\ndimensions.10.unit\n  Число требует единицы; для безразмерного коэффициента — dimensionless [type=passport_evidence, input_value=None, input_type=NoneType]\ndimensions.11.unit\n  Число требует единицы; для безразмерного коэффициента — dimensionless [type=passport_evidence, input_value=None, input_type=NoneType]\ndimensions.18.unit\n  Число требует единицы; для безразмерного коэффициента — dimensionless [type=passport_evidence, input_value=None, input_type=NoneType]\ndimensions.19.unit\n  Число требует единицы; для безразмерного коэффициента — dimensionless [type=passport_evidence, input_value=None, input_type=NoneType]",
+    "validation": [
+      {
+        "type": "passport_evidence",
+        "loc": [
+          "dimensions",
+          10,
+          "unit"
+        ],
+        "msg": "Число требует единицы; для безразмерного коэффициента — dimensionless"
+      },
+      {
+        "type": "passport_evidence",
+        "loc": [
+          "dimensions",
+          11,
+          "unit"
+        ],
+        "msg": "Число требует единицы; для безразмерного коэффициента — dimensionless"
+      },
+      {
+        "type": "passport_evidence",
+        "loc": [
+          "dimensions",
+          18,
+          "unit"
+        ],
+        "msg": "Число требует единицы; для безразмерного коэффициента — dimensionless"
+      },
+      {
+        "type": "passport_evidence",
+        "loc": [
+          "dimensions",
+          19,
+          "unit"
+        ],
+        "msg": "Число требует единицы; для безразмерного коэффициента — dimensionless"
+      }
+    ],
+    "causes": [],
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/src/llm/client.py\", line 48, in diagnose_output\n    output_type.model_validate(value)\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/.venv/lib/python3.12/site-packages/pydantic/main.py\", line 792, in model_validate\n    return cls.__pydantic_validator__.validate_python(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npydantic_core._pydantic_core.ValidationError: 4 validation errors for Passport\ndimensions.10.unit\n  Число требует единицы; для безразмерного коэффициента — dimensionless [type=passport_evidence, input_value=None, input_type=NoneType]\ndimensions.11.unit\n  Число требует единицы; для безразмерного коэффициента — dimensionless [type=passport_evidence, input_value=None, input_type=NoneType]\ndimensions.18.unit\n  Число требует единицы; для безразмерного коэффициента — dimensionless [type=passport_evidence, input_value=None, input_type=NoneType]\ndimensions.19.unit\n  Число требует единицы; для безразмерного коэффициента — dimensionless [type=passport_evidence, input_value=None, input_type=NoneType]\n",
+    "code": "schema_validation",
+    "summary": "dimensions.10.unit: Число требует единицы; для безразмерного коэффициента — dimensionless; dimensions.11.unit: Число требует единицы; для безразмерного коэффициента — dimensionless; dimensions.18.unit: Число требует единицы; для безразмерного коэффициента — dimensionless; dimensions.19.unit: Число требует единицы; для безразмерного коэффициента — dimensionless",
+    "sdk_error": {
+      "stage": "ответ LLM / проверка схемы",
+      "type": "ModelBehaviorError",
+      "message": "Invalid JSON when parsing model output",
+      "causes": [],
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/src/llm/client.py\", line 124, in request\n    result = await asyncio.wait_for(\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mkonovalov/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/.venv/lib/python3.12/site-packages/agents/run.py\", line 383, in run\n    _raise_data_redacted_error(redacted_error)\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/.venv/lib/python3.12/site-packages/agents/exceptions.py\", line 316, in _raise_data_redacted_error\n    raise error from None\nagents.exceptions.ModelBehaviorError: Invalid JSON when parsing model output\n",
+      "code": "model_output"
+    },
+    "request_id": "req_4e6e6d7c3a8e439696f8640e5649f162",
+    "status_code": 200
+  },
+  "error_source": "readings/KF0111-r01-passport-0549b67a1d-a001",
+  "failure_reason": null,
+  "files": {
+    "run.log": "d4d65b0f96cb6708dce9c1152559f01966f18a6c51c01ff5661c0a769bc9d288"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "protocol": "mesh-fixed-pose-v1",
+  "status": "ok",
+  "iou": 0.9943440220157523,
+  "f_score": 1.0,
+  "parameters": {
+    "surface_samples": 8192,
+    "seed": 20261107,
+    "tau_relative": 0.01,
+    "intersection_roundoff_relative": 1e-06,
+    "units": "mm",
+    "alignment": "identity",
+    "distance": "point_to_triangle",
+    "intersection": "manifold"
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "trimesh": "4.12.2",
+    "rtree": "1.4.1",
+    "manifold3d": "3.5.4"
+  },
+  "evaluator_sha256": "eb67d551f0c72ac45548a747c11d24ab78c483cc39c8cca5f4396fcc8a7514e2",
+  "reference": {
+    "name": "KF0030.stl",
+    "sha256": "1e15d1ec34f941f95f5184945a36ef053528635bd7e724930a0c3cad243bab0b"
+  },
+  "prediction": {
+    "name": "model.stl",
+    "sha256": "a4747bfbc5f29da40e887a157341a85ce18445433a07e7d2fc226503e9a785fe"
+  },
+  "tau_mm": 1.7267029152769158,
+  "volumes_mm3": {
+    "prediction": 141547.2018247519,
+    "reference": 141569.3547138542,
+    "intersection": 141156.81769051586,
+    "intersection_roundoff_correction": 0.0
+  },
+  "study_fingerprint": "b7c847dcd0a026ba6d4027368b73ded9d38a0649691c6b8f0c25f964647f890a",
+  "record_sha256": "eb02b112ca10ec28371bacea36ce1e2782a7881d15586ffa03942077508c1ba1"
+}

@@ -439,7 +439,12 @@ def report_study(root: Path, name: str) -> dict:
 
     cfg = study["config"]
     variants_cfg = cfg["variants"]
-    role_names = {"baseline": "Baseline", "improvement": "Улучшение", "ablation": "Абляция"}
+    role_names = {
+        "baseline": "Baseline",
+        "improvement": "Улучшение",
+        "ablation": "Абляция",
+        "robustness": "Устойчивость",
+    }
     val_label = "формальная валидация val" if study["formal_validation"] else "отладочный/частичный прогон"
     completeness = (
         "**полная оценка**" if summary["complete"] else "**неполная оценка (выводы предварительные)**"
@@ -501,11 +506,15 @@ def report_study(root: Path, name: str) -> dict:
     passport_variants = [
         f"`{key}`" for key, v_cfg in variants_cfg.items() if v_cfg["prompts"].get("passport")
     ]
+    has_perturbations = any(v_cfg.get("perturbation") for v_cfg in variants_cfg.values())
     shared_passport_line = (
         f"- **Общий паспорт для абляции:** {', '.join(passport_variants[:-1])} и "
         f"{passport_variants[-1]} используют один и тот же "
         "артефакт `passport.json` внутри пары `(pair_id, repeat)`."
-        if len(passport_variants) >= 2
+        if len(passport_variants) >= 2 and not has_perturbations
+        else "- **Изоляция этапа чтения при искажениях:** каждый уровень искажения входного PNG формирует "
+        "собственный независимый артефакт чтения внутри пары `(pair_id, repeat)`."
+        if has_perturbations
         else "- **Общий этап чтения:** повторное использование артефактов чтения "
         "дедуплицируется внутри пары `(pair_id, repeat)`."
     )

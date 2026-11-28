@@ -1,0 +1,87 @@
+{
+  "pair_id": "KF0107",
+  "repeat": 2,
+  "variant": "01_noise_sigma25",
+  "kind": "route",
+  "status": "failed",
+  "stage": "reading",
+  "input": {
+    "name": "KF0107.png",
+    "sha256": "f973b0f1c0c335abe7f0f0de9b4048d5696fa6681e60e5e6056109c94fa17f6c",
+    "original_bytes": 112635,
+    "original_size": [
+      2487,
+      1761
+    ],
+    "sent_size": [
+      2487,
+      1761
+    ],
+    "mode": "RGB",
+    "perturbation": {
+      "max_side_override": null,
+      "gaussian_noise_std": 25.0,
+      "jpeg_quality": null,
+      "seed": 20261128
+    },
+    "sent_bytes": 7667025,
+    "sent_sha256": "68da8ed131f17cee355828650ffb5fba47df81d659a66d1b389460cfc792083d",
+    "resized": false
+  },
+  "orientation": "Ось втулки совпадает с Z, её центр в XY — (0, 0). База Z=0 — левый торец продольного разреза, со стороны внутренней левой резьбы; +Z идёт вправо по разрезу. Продольный внутренний шпоночный паз, показанный сверху торцевого сечения справа, направлен к +Y; его середина лежит в плоскости YZ.",
+  "seconds": 67.4444359590052,
+  "cad_builds": 0,
+  "usage": {
+    "input_tokens": 5205,
+    "output_tokens": 4030
+  },
+  "trace_id": "tr-e2031366a7c073cad261154048a95236",
+  "reading_path": "readings/KF0107-r02-passport-68da8ed131-a001",
+  "reading_sha256": "04f853559175cd4959dff45276d827076a9f1c7f490f51ec466b2fdf512d0a59",
+  "reading_trace_id": "tr-31cf40af94c6917ad80d1fcfb33d34f5",
+  "failure_kind": "generation",
+  "error": {
+    "stage": "проверка схемы ответа",
+    "type": "ValidationError",
+    "message": "2 validation errors for Passport\ndimensions.2.unit\n  Число требует единицы; для безразмерного коэффициента — dimensionless [type=passport_evidence, input_value=None, input_type=NoneType]\ndimensions.22.unit\n  Число требует единицы; для безразмерного коэффициента — dimensionless [type=passport_evidence, input_value=None, input_type=NoneType]",
+    "validation": [
+      {
+        "type": "passport_evidence",
+        "loc": [
+          "dimensions",
+          2,
+          "unit"
+        ],
+        "msg": "Число требует единицы; для безразмерного коэффициента — dimensionless"
+      },
+      {
+        "type": "passport_evidence",
+        "loc": [
+          "dimensions",
+          22,
+          "unit"
+        ],
+        "msg": "Число требует единицы; для безразмерного коэффициента — dimensionless"
+      }
+    ],
+    "causes": [],
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/src/llm/client.py\", line 48, in diagnose_output\n    output_type.model_validate(value)\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/.venv/lib/python3.12/site-packages/pydantic/main.py\", line 792, in model_validate\n    return cls.__pydantic_validator__.validate_python(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\npydantic_core._pydantic_core.ValidationError: 2 validation errors for Passport\ndimensions.2.unit\n  Число требует единицы; для безразмерного коэффициента — dimensionless [type=passport_evidence, input_value=None, input_type=NoneType]\ndimensions.22.unit\n  Число требует единицы; для безразмерного коэффициента — dimensionless [type=passport_evidence, input_value=None, input_type=NoneType]\n",
+    "code": "schema_validation",
+    "summary": "dimensions.2.unit: Число требует единицы; для безразмерного коэффициента — dimensionless; dimensions.22.unit: Число требует единицы; для безразмерного коэффициента — dimensionless",
+    "sdk_error": {
+      "stage": "ответ LLM / проверка схемы",
+      "type": "ModelBehaviorError",
+      "message": "Invalid JSON when parsing model output",
+      "causes": [],
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/src/llm/client.py\", line 124, in request\n    result = await asyncio.wait_for(\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mkonovalov/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/.venv/lib/python3.12/site-packages/agents/run.py\", line 383, in run\n    _raise_data_redacted_error(redacted_error)\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/.venv/lib/python3.12/site-packages/agents/exceptions.py\", line 316, in _raise_data_redacted_error\n    raise error from None\nagents.exceptions.ModelBehaviorError: Invalid JSON when parsing model output\n",
+      "code": "model_output"
+    },
+    "request_id": "req_3febceae42894662812595073e9a9fba",
+    "status_code": 200
+  },
+  "error_source": "readings/KF0107-r02-passport-68da8ed131-a001",
+  "failure_reason": null,
+  "files": {
+    "run.log": "c2c096606f543b8268b62db67a23bf8ceb31e2aeae318b63aed9dc5771dc9c8f"
+  }
+}

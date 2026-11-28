@@ -1,0 +1,7 @@
+factor,level_value,label,study,variant,measured,expected,iou,valid_only_iou,iou_part_std,f_score,validity,seconds_mean,output_tokens_mean,passport_dims_mean,passport_unresolved_mean,delta_iou_vs_clean,delta_f_score_vs_clean
+gaussian_noise_std,0.0,σ=0 (контроль),01-drawing-passport-val-all-r3,03_passport_only,15,15,0.990698,0.990698,0.0138,0.997841,1.0,81.41,7071.1,25.73,0.27,0.0,0.0
+gaussian_noise_std,25.0,σ=25,02-robustness-image-noise-val-all-r3,01_noise_sigma25,15,15,0.597989,0.996649,0.432989,0.6,0.6,121.76,7315.1,25.21,0.14,-0.392709,-0.397841
+gaussian_noise_std,60.0,σ=60,02-robustness-image-noise-val-all-r3,02_noise_sigma60,15,15,0.725501,0.989319,0.152696,0.73117,0.733333,116.55,6934.8,25.71,0,-0.265198,-0.266671
+max_side_px,2487.0,2487px (контроль),01-drawing-passport-val-all-r3,03_passport_only,15,15,0.990698,0.990698,0.0138,0.997841,1.0,81.41,7071.1,25.73,0.27,0.0,0.0
+max_side_px,1280.0,1280px,03-robustness-image-resolution-val-all-r3,01_max_side_1280,15,15,0.593357,0.988928,0.284356,0.597841,0.6,124.45,7582.1,26.64,0,-0.397341,-0.4
+max_side_px,768.0,768px,03-robustness-image-resolution-val-all-r3,02_max_side_0768,15,15,0.920391,0.986134,0.169578,0.929163,0.933333,139.63,8505.2,23.73,0,-0.070307,-0.068678

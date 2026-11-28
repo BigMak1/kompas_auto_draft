@@ -1,0 +1,27 @@
+# Паспорт исследования №3 (ДЗ 3): устойчивость выбранного маршрута 03_passport_only к разрешению PNG.
+number: 3
+name: 03-robustness-image-resolution
+title: Устойчивость к разрешению чертежа
+description: >
+  Проверка устойчивости выбранного решения 03_passport_only (passport_only) на выборке val
+  к пропорциональному уменьшению длинной стороны входного чертежа PNG (1280 px и 768 px)
+  относительно исходного разрешения 2487x1761 из серии 01-drawing-passport-val-all-r3.
+hypothesis: >
+  При сжатии до 1280 px (~150 DPI, высота шрифта ~15 px) основные размеры остаются читаемыми,
+  а при сжатии до 768 px (~90 DPI, высота шрифта ~9 px, индексы ~6 px) потеря мелких цифр,
+  запятых и параметров фасок приведёт к заметной просадке IoU и F-score.
+
+dataset_version: drawing-cad-v3
+manifest: data/manifest.json
+
+execution:
+  repeats: 3
+  validation_size: 5
+  order_seed: 20261115
+  concurrency: 4
+  progress_interval_seconds: 30
+
+comparisons:
+  - candidate: 02_max_side_0768
+    control: 01_max_side_1280
+    question: Насколько сжатие листа с 1280 px до 768 px ухудшает чтение размеров и 3D-геометрию?

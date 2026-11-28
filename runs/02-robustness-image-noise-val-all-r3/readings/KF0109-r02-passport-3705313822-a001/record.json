@@ -1,0 +1,65 @@
+{
+  "kind": "reading",
+  "stage": "passport",
+  "stage_key": "passport-3705313822",
+  "pair_id": "KF0109",
+  "repeat": 2,
+  "status": "success",
+  "input": {
+    "name": "KF0109.png",
+    "sha256": "6cf286d9d55a1368f8a5195f0d6d51466ed5b8d40d16c939e280ab86ac5a4639",
+    "original_bytes": 122717,
+    "original_size": [
+      2487,
+      1761
+    ],
+    "sent_size": [
+      2487,
+      1761
+    ],
+    "mode": "RGB",
+    "perturbation": {
+      "max_side_override": null,
+      "gaussian_noise_std": 60.0,
+      "jpeg_quality": null,
+      "seed": 20261128
+    },
+    "sent_bytes": 8550064,
+    "sent_sha256": "370531382247bb2f49874b7338cc3f3690a714ae028e0422b7b6676c42623e7b",
+    "resized": false
+  },
+  "orientation": "Ось втулки совпадает с Z, её центр в XY — (0, 0). База Z=0 — левый торец продольного разреза, со стороны меньшего конического отверстия и более узкого шпоночного паза. +Z идёт вправо по разрезу, к большему отверстию. Оба внутренних паза, показанные сверху торцевых сечений, направлены к +Y; их середины лежат в плоскости YZ.",
+  "usage": {
+    "input_tokens": 5217,
+    "input_tokens_details": {
+      "cache_write_tokens": 5214,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 5214
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 3925,
+    "output_tokens_details": {
+      "reasoning_tokens": 905
+    },
+    "total_tokens": 9142
+  },
+  "http_responses": 1,
+  "request_id": "req_8e5cae2adde24c6889676b9a4b54db96",
+  "http_status": 200,
+  "response_id": "resp_05108be69fd953d1016b0aa9c9402c87d2873d449707cf4e07",
+  "response_status": "completed",
+  "returned_model": "gpt-6.1-sol",
+  "api_error": null,
+  "incomplete_details": null,
+  "seconds": 65.93993162500556,
+  "trace_id": "tr-ec903b77785f23ca8a8766a28f090683",
+  "files": {
+    "debug/request.json": "a6ee766e85a44d9bcf83ec9fb23ec473a1fa6e77c16eab163f660876876f9195",
+    "debug/response.json": "d6e55965b58e6f8a2d54bdea024dc76a64aea81bf09d33e431fb1d9dff7a782c",
+    "debug/stage.json": "26baf674e3752bc7a0bcfb7c9b96048a64485c5dd0a0b946731ec8c98ddaf38b",
+    "passport.json": "553babb4bfb25c9b2a4349911fdcf7b3fae1a7013ce0d5a28474c37be0055144",
+    "run.log": "80c990b8cb45c788fe4cabd03ad8779f2d1db4cd5d0053ea5df817c8e4259f6f"
+  }
+}

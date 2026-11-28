@@ -1,0 +1,17 @@
+split,slice_axis,group_key,group_label,parts,parts_count,trials_count,variant,iou_mean,iou_part_std,iou_trial_std,f_score_mean,f_score_part_std,validity,seconds_mean,output_tokens_mean
+val,family_type,shaft_six_hole_flange,Фланец с массивом (KF0030),KF0030,1,3,03_passport_only,0.996419,,0.000157,1.0,,1.0,78.39,7571.0
+val,family_type,shaft_six_hole_flange,Фланец с массивом (KF0030),KF0030,1,3,01_baseline_direct,0.663461,,0.574574,0.666667,,0.666667,36.14,2749.7
+val,family_type,tutorial_internal_keyways,Втулки с полостями и пазами,"KF0107,KF0108,KF0109",3,9,03_passport_only,0.986831,0.018023,0.02417,0.996402,0.006232,1.0,81.13,7016.1
+val,family_type,tutorial_internal_keyways,Втулки с полостями и пазами,"KF0107,KF0108,KF0109",3,9,01_baseline_direct,0.766669,0.200509,0.435289,0.7743,0.195531,0.777778,36.54,3124.8
+val,family_type,tutorial_segment_keyways,Вал с сегм. пазами (KF0111),KF0111,1,3,03_passport_only,0.996577,,0.000258,1.0,,1.0,85.28,6736.3
+val,family_type,tutorial_segment_keyways,Вал с сегм. пазами (KF0111),KF0111,1,3,01_baseline_direct,0.996625,,0.000281,1.0,,1.0,44.41,3956.7
+val,aspect_regime,disk_lt_1,L/D < 1.0 (диски/фланцы),KF0030,1,3,03_passport_only,0.996419,,0.000157,1.0,,1.0,78.39,7571.0
+val,aspect_regime,disk_lt_1,L/D < 1.0 (диски/фланцы),KF0030,1,3,01_baseline_direct,0.663461,,0.574574,0.666667,,0.666667,36.14,2749.7
+val,aspect_regime,sleeve_1_to_2_5,1.0 ≤ L/D < 2.5 (средние втулки),"KF0108,KF0109",2,6,03_passport_only,0.997232,0.000809,0.000628,1.0,0.0,1.0,79.84,7015.8
+val,aspect_regime,sleeve_1_to_2_5,1.0 ≤ L/D < 2.5 (средние втулки),"KF0108,KF0109",2,6,01_baseline_direct,0.831054,0.235658,0.407132,0.833333,0.235702,0.833333,34.39,3127.8
+val,aspect_regime,shaft_ge_2_5,L/D ≥ 2.5 (длинные втулки/валы),"KF0107,KF0111",2,6,03_passport_only,0.981304,0.021599,0.02872,0.994603,0.007633,1.0,84.49,6876.5
+val,aspect_regime,shaft_ge_2_5,L/D ≥ 2.5 (длинные втулки/валы),"KF0107,KF0111",2,6,01_baseline_direct,0.817261,0.253658,0.401357,0.828117,0.243079,0.833333,42.62,3537.7
+val,drawing_density,dense_gt_20,> 20 размеров,"KF0030,KF0107,KF0109",3,9,03_passport_only,0.98637,0.017614,0.023943,0.996402,0.006232,1.0,80.68,7397.1
+val,drawing_density,dense_gt_20,> 20 размеров,"KF0030,KF0107,KF0109",3,9,01_baseline_direct,0.655259,0.015043,0.491962,0.663189,0.006023,0.666667,36.62,3037.9
+val,drawing_density,compact_le_20,≤ 20 размеров,"KF0108,KF0111",2,6,03_passport_only,0.997191,0.000867,0.000692,1.0,0.0,1.0,82.5,6582.2
+val,drawing_density,compact_le_20,≤ 20 размеров,"KF0108,KF0111",2,6,01_baseline_direct,0.997157,0.000753,0.000617,1.0,0.0,1.0,40.15,3483.5

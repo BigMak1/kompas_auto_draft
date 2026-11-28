@@ -1,0 +1,105 @@
+{
+  "pair_id": "KF0030",
+  "repeat": 2,
+  "variant": "01_noise_sigma25",
+  "kind": "route",
+  "status": "success",
+  "stage": "cad",
+  "input": {
+    "name": "KF0030.png",
+    "sha256": "2314fecf9bc132dc29fd13a5694faa043a1ba1668bc95b0fff99b9d10ada8757",
+    "original_bytes": 135938,
+    "original_size": [
+      2487,
+      1761
+    ],
+    "sent_size": [
+      2487,
+      1761
+    ],
+    "mode": "RGB",
+    "perturbation": {
+      "max_side_override": null,
+      "gaussian_noise_std": 25.0,
+      "jpeg_quality": null,
+      "seed": 20261128
+    },
+    "sent_bytes": 7726382,
+    "sent_sha256": "6a24907e642b31e63adcf68a86c9260cf3b568d2a4a8f89fce02fb3bf4f26216",
+    "resized": false
+  },
+  "orientation": "Ось фланца и центрального отверстия совпадает с Z, её центр в XY — (0, 0). База Z=0 — левый крайний торец широкого фланца на продольном разрезе слева, со входами цековок, согласно примечанию на листе. +Z идёт вправо по разрезу, к выступающей втулочной части. Ось самого верхнего отверстия с цековкой на торцевом виде находится на положительной полуоси Y (X=0). Этот вид показан от базы вдоль +Z: +X влево, +Y вверх.",
+  "seconds": 139.0972914169979,
+  "cad_builds": 1,
+  "usage": {
+    "input_tokens": 12560,
+    "output_tokens": 8447
+  },
+  "trace_id": "tr-7212eb8d58919af5b4161d47717457da",
+  "reading_path": "readings/KF0030-r02-passport-6a24907e64-a001",
+  "reading_sha256": "579c98972a673aab7f7c7eacbbf4ed5b9d7806b9850c432963ebcd4873c6fc78",
+  "reading_trace_id": "tr-9edf43256cf7e0897bc6af499473085c",
+  "llm_started": true,
+  "llm": {
+    "status": "success",
+    "usage": {
+      "input_tokens": 7314,
+      "input_tokens_details": {
+        "cache_write_tokens": 7311,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 7311
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 3117,
+      "output_tokens_details": {
+        "reasoning_tokens": 834
+      },
+      "total_tokens": 10431
+    },
+    "http_responses": 1,
+    "request_id": "req_edd3736d22d14f958efab908219ef1de",
+    "http_status": 200,
+    "response_id": "resp_0b4cc10ec0b18d36016b0aa883088887d2baba5437a0593946",
+    "response_status": "completed",
+    "returned_model": "gpt-6.1-sol",
+    "api_error": null,
+    "incomplete_details": null,
+    "seconds": 48.60806883400073,
+    "trace_id": "tr-7212eb8d58919af5b4161d47717457da"
+  },
+  "cad": {
+    "solid_valid": true,
+    "body_count": 1,
+    "operations": 54,
+    "noop_steps": [],
+    "volume_mm3": 141388.08324336735,
+    "bounds_mm": [
+      [
+        -60.0,
+        -60.0,
+        0.0
+      ],
+      [
+        60.0,
+        60.0,
+        32.0
+      ]
+    ],
+    "triangles": 55464,
+    "files": {
+      "model.stl": "e396f03cc3200f9c9e1a30d4d712e6e29c8e9b21a940db4cb90c62f8d67e2284"
+    }
+  },
+  "files": {
+    "debug/cad/cad.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "debug/llm/request.json": "f9dfa8c7a961e597ecfa14021fd4bf05abcc692ecc62dca44281b165b7734b1b",
+    "debug/llm/response.json": "cb00944a354a4aef7cfe79cd5e3e51a59ddfd8d8e87c921b440ed1373e1be54e",
+    "debug/llm/stage.json": "ff84d66f6db26beb7461394da8d6a0eae9bf36cd870a27ca7c5f35709dc89e8b",
+    "model.stl": "e396f03cc3200f9c9e1a30d4d712e6e29c8e9b21a940db4cb90c62f8d67e2284",
+    "passport.json": "0e187f8124dd3efdc2779e0d742c5d8f83ccfd1e71394c55a75e16d512618095",
+    "recipe.json": "2c4b758ec8018751fe307c15fe0856e6334889764fe1998276c7710d08a270d8",
+    "run.log": "35349647891cec3504aafc4c31eb74c704cfd508769bcbd5b192c79a9de14296"
+  }
+}

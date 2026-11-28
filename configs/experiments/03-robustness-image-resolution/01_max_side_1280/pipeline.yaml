@@ -1,0 +1,14 @@
+# Уровень 1 проверки устойчивости к разрешению: длинная сторона 1280 px (~150 DPI).
+pipeline: passport_only
+role: robustness
+label: 01 · Разрешение 1280px
+description: PNG (max_side=1280) → паспорт → рецепт → STL (построитель без PNG)
+hypothesis: >
+  Уменьшение чертежа в ~2 раза по каждой оси (до 1280x906 px) сохраняет различимость основных
+  размерных чисел (высота ~15 px), умеренно нагружая зрительное распознавание мелких индексов.
+prompts:
+  passport: prompts/drawing_passport.md
+  builder: prompts/cad_builder.md
+perturbation:
+  max_side_override: 1280
+  seed: 20261128

@@ -1,0 +1,105 @@
+{
+  "pair_id": "KF0111",
+  "repeat": 2,
+  "variant": "01_max_side_1280",
+  "kind": "route",
+  "status": "success",
+  "stage": "cad",
+  "input": {
+    "name": "KF0111.png",
+    "sha256": "63e8aff0345337bed1e46036f33cee4b9a77ce07ac54118568669cc389b946c1",
+    "original_bytes": 109923,
+    "original_size": [
+      2487,
+      1761
+    ],
+    "sent_size": [
+      1280,
+      906
+    ],
+    "mode": "RGB",
+    "perturbation": {
+      "max_side_override": 1280,
+      "gaussian_noise_std": 0.0,
+      "jpeg_quality": null,
+      "seed": 20261128
+    },
+    "sent_bytes": 213361,
+    "sent_sha256": "6c2e022b279695bbcda2f63502d28517e36f9d29a35339cbd93ad39b31cb7cc8",
+    "resized": true
+  },
+  "orientation": "Ось наружного цилиндра вала совпадает с Z, её центр в XY — (0, 0). База Z=0 — левый торец продольного вида, рядом с парой меньших сегментных пазов. +Z идёт вправо по этому виду, к одиночному большому сегментному пазу. Большой паз направлен к +Y; его середина лежит в плоскости YZ. Два меньших паза находятся со сторон +Y и -Y, как показано на продольном виде и нижнем торцевом сечении.",
+  "seconds": 114.47320270899945,
+  "cad_builds": 1,
+  "usage": {
+    "input_tokens": 8153,
+    "output_tokens": 7091
+  },
+  "trace_id": "tr-a4f0df2a6135960b9db2f07e00c56f5e",
+  "reading_path": "readings/KF0111-r02-passport-6c2e022b27-a001",
+  "reading_sha256": "4ca41a5c342b2ca6b4ffe6697bfc61ab5dee8f7ec5696e7a2564443ccbbc9f84",
+  "reading_trace_id": "tr-73020e8963e39a1750811b9cb82fa170",
+  "llm_started": true,
+  "llm": {
+    "status": "success",
+    "usage": {
+      "input_tokens": 4500,
+      "input_tokens_details": {
+        "cache_write_tokens": 4497,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 4497
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 4088,
+      "output_tokens_details": {
+        "reasoning_tokens": 1034
+      },
+      "total_tokens": 8588
+    },
+    "http_responses": 1,
+    "request_id": "req_54957b579ab44215b9f02879302e898d",
+    "http_status": 200,
+    "response_id": "resp_04f3d4eaef09f6ce016b0aaeb58cf887d28fafa71fef212d36",
+    "response_status": "completed",
+    "returned_model": "gpt-6.1-sol",
+    "api_error": null,
+    "incomplete_details": null,
+    "seconds": 63.098846249995404,
+    "trace_id": "tr-a4f0df2a6135960b9db2f07e00c56f5e"
+  },
+  "cad": {
+    "solid_valid": true,
+    "body_count": 1,
+    "operations": 64,
+    "noop_steps": [],
+    "volume_mm3": 146371.25915200965,
+    "bounds_mm": [
+      [
+        -20.0,
+        -20.0,
+        0.0
+      ],
+      [
+        20.0,
+        20.0,
+        120.0
+      ]
+    ],
+    "triangles": 1676,
+    "files": {
+      "model.stl": "4b82e26357c4f8af112280b0f8adffa8a655920f1a9c8c7736c61c8f8a847f61"
+    }
+  },
+  "files": {
+    "debug/cad/cad.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "debug/llm/request.json": "15c0d6c48c0a52d8f8c3a0bf6dcb5a6b60e4c639fdb9ac4900054d3763a89b1e",
+    "debug/llm/response.json": "53f982e5dc5416705eed756e3fc9c8a745992a3eff33da34472235bac42636e1",
+    "debug/llm/stage.json": "5a814a707d94f90d093d23a96ea50d6adb9c279d61340006cf3667563f7228b0",
+    "model.stl": "4b82e26357c4f8af112280b0f8adffa8a655920f1a9c8c7736c61c8f8a847f61",
+    "passport.json": "d837ca9710894ba40833a00bf09b84f52bc740198eedb3fc76bdd6f540b3bbad",
+    "recipe.json": "66739c12d1f7b2f1a8f92dbc322e825fcdc894c469dfcb575b0432a723893eeb",
+    "run.log": "08af873ae5821eb2f6b74fd3cdfb3bb215e9a9756d157fdb58be8fa4fe3d9da2"
+  }
+}
