@@ -158,6 +158,8 @@ def build_verification_card(
         "views_count": len(passport.views),
         "features_count": len(passport.features),
         "dimensions_count": len(passport.dimensions),
+        "features": [feat.model_dump(mode="json") for feat in passport.features],
+        "dimensions": [dim.model_dump(mode="json") for dim in passport.dimensions],
         "general_notes": [note.model_dump(mode="json") for note in passport.general_notes],
         "manual_checks": checks,
     }

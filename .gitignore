@@ -11,6 +11,7 @@ AGENTS.md
 .env
 .env.*
 !.env.example
+tmp/
 
 # SQLite WAL-файлы локального MLflow (коммитится только tracking.db и artifacts/)
 mlflow/*.db-wal

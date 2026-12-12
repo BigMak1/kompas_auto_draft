@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>КОМПАС-3D · AI Auto-Draft — генерация 3D по чертежу</title>
+    <link rel="stylesheet" href="/static/styles.css?v=3" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">3D</div>
+          <div>
+            <h1>КОМПАС-3D · AI Auto-Draft</h1>
+            <p class="subtitle">Чертёж PNG → Паспорт ЕСКД → Рецепт → STEP + STL</p>
+          </div>
+        </div>
+
+        <div class="auth-panel">
+          <div id="session-panel" class="session-panel" hidden>
+            <span id="user-badge" class="pill pill-ok">Вход: —</span>
+            <span id="quota-badge" class="pill pill-neutral" role="status" aria-live="polite">
+              OpenAI: —
+            </span>
+            <a href="/docs" class="swagger-link" target="_blank" rel="noopener">Swagger API ↗</a>
+            <button id="logout-btn" type="button" class="btn btn-ghost btn-sm">Выйти</button>
+          </div>
+
+          <div id="apikey-panel" class="apikey-panel" hidden>
+            <div class="auth-field">
+              <label for="api-key-input">Ключ доступа (<code>X-API-Key</code>)</label>
+              <div class="password-wrap">
+                <input
+                  id="api-key-input"
+                  type="password"
+                  autocomplete="current-password"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  enterkeyhint="done"
+                  placeholder="Вставьте X-API-Key"
+                />
+                <button
+                  id="toggle-key-btn"
+                  type="button"
+                  class="btn btn-ghost btn-icon"
+                  aria-pressed="false"
+                  aria-label="Показать ключ"
+                >
+                  Показать
+                </button>
+                <button id="connect-btn" type="button" class="btn btn-primary">Подключить</button>
+              </div>
+            </div>
+            <div class="topbar-meta">
+              <span id="auth-status" class="pill pill-muted" role="status" aria-live="polite">
+                Не подключено
+              </span>
+              <a href="/docs" class="swagger-link" target="_blank" rel="noopener">Swagger API ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel-column" aria-label="Загрузка чертежа и управление">
+        <section class="card">
+          <h2>1. Исходный чертёж и режим</h2>
+
+          <form id="draft-form" action="/api/v1/jobs" method="POST">
+            <fieldset class="mode-fieldset">
+              <legend>Режим инференса</legend>
+              <div class="mode-grid">
+                <label class="mode-option" for="mode-replay">
+                  <input id="mode-replay" type="radio" name="vlm_mode" value="replay" checked />
+                  <span class="mode-title">Быстрое демо (Replay)</span>
+                  <span class="mode-desc">0 токенов · эталоны 03_passport_only + реальная сборка CadQuery (~4 с)</span>
+                </label>
+                <label class="mode-option" for="mode-openai">
+                  <input id="mode-openai" type="radio" name="vlm_mode" value="openai" />
+                  <span class="mode-title">Боевой VLM (OpenAI)</span>
+                  <span class="mode-desc">2 вызова gpt-6.1-sol · любой чертёж с нуля (~80–150 с)</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="samples-box">
+              <div class="samples-head">
+                <span class="samples-title">Примеры из датасета (val / dev)</span>
+                <span id="samples-hint" class="muted-hint">Подключите ключ для загрузки</span>
+              </div>
+              <div id="samples-list" class="samples-list" aria-live="polite"></div>
+            </div>
+
+            <div class="upload-box" id="drop-zone">
+              <label for="file-input" class="upload-label">
+                <strong>Выберите PNG-файл чертежа</strong> или перетащите его сюда
+              </label>
+              <input
+                id="file-input"
+                name="file"
+                type="file"
+                accept="image/png"
+                required
+              />
+              <p id="file-meta" class="muted-hint">Поддерживается статический однолистовой PNG до 20 МиБ</p>
+
+              <div id="preview-wrap" class="preview-wrap" hidden>
+                <img id="drawing-preview" alt="Предпросмотр загруженного чертежа" />
+                <button id="zoom-drawing-btn" type="button" class="btn btn-secondary btn-sm">
+                  Увеличить чертёж
+                </button>
+              </div>
+            </div>
+
+            <details class="orientation-details">
+              <summary>Подсказка системы координат (orientation, необязательно)</summary>
+              <div class="field-stack">
+                <label for="orientation-input">Ось Z, база Z=0 и ориентир +Y</label>
+                <textarea
+                  id="orientation-input"
+                  name="orientation"
+                  rows="3"
+                  placeholder="Оставьте пустым для автоподстановки (для деталей датасета подтянется из manifest.json)"
+                ></textarea>
+              </div>
+            </details>
+
+            <button id="submit-btn" type="submit" class="btn btn-accent btn-block">
+              Построить 3D-модель (STEP + STL)
+            </button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="progress-head">
+            <label for="job-progress" class="progress-title">Ход выполнения пайплайна</label>
+            <span id="timer-badge" class="pill pill-neutral">0.0 с</span>
+          </div>
+          <progress id="job-progress" max="100" value="0"></progress>
+          <p id="status-message" class="status-text" role="status" aria-live="polite">
+            Выберите пример или загрузите PNG чертежа для запуска.
+          </p>
+          <ol class="stages" aria-label="Этапы генерации">
+            <li id="stage-gate" data-state="idle">1. Input Gate</li>
+            <li id="stage-passport" data-state="idle">2. Паспорт ЕСКД</li>
+            <li id="stage-recipe" data-state="idle">3. CSG-рецепт</li>
+            <li id="stage-cad" data-state="idle">4. CadQuery STEP/STL</li>
+          </ol>
+        </section>
+      </section>
+
+      <section class="viewer-column" aria-label="3D-просмотр и карточка проверки">
+        <section class="card viewer-card">
+          <div class="viewer-header">
+            <div>
+              <h2>2. 3D-модель (STL предпросмотр / STEP экспорт)</h2>
+              <p id="model-subtitle" class="muted-hint">ЛКМ — вращение · ПКМ — панорама · Колесо — зум</p>
+            </div>
+            <div class="viewer-toolbar">
+              <button type="button" class="btn btn-secondary btn-sm" data-view="iso">Изометрия</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-view="front">Спереди</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-view="top">Сверху</button>
+              <button id="toggle-edges-btn" type="button" class="btn btn-secondary btn-sm" aria-pressed="true">
+                Рёбра
+              </button>
+              <button id="toggle-wire-btn" type="button" class="btn btn-secondary btn-sm" aria-pressed="false">
+                Каркас
+              </button>
+            </div>
+          </div>
+
+          <div id="viewer-canvas-wrap" class="viewer-canvas-wrap">
+            <div id="viewer-placeholder" class="viewer-placeholder">
+              Здесь появится интерактивная 3D-модель после завершения сборки.
+            </div>
+          </div>
+
+          <div class="metrics-grid" id="metrics-grid">
+            <div class="metric-item">
+              <span class="metric-label">Объём</span>
+              <strong id="m-volume">—</strong>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Габариты (ΔX × ΔY × ΔZ)</span>
+              <strong id="m-bounds">—</strong>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Операции CSG</span>
+              <strong id="m-ops">—</strong>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Токены VLM (вх / вых)</span>
+              <strong id="m-tokens">—</strong>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Время (CAD / всего)</span>
+              <strong id="m-time">—</strong>
+            </div>
+          </div>
+
+          <div class="downloads-bar" id="downloads-bar">
+            <button type="button" class="btn btn-primary" data-artifact="model.step" disabled>
+              ⬇ Скачать STEP для КОМПАС-3D
+            </button>
+            <button type="button" class="btn btn-secondary" data-artifact="model.stl" disabled>
+              ⬇ STL
+            </button>
+            <button type="button" class="btn btn-secondary" data-artifact="card.md" disabled>
+              ⬇ Карточка (.md)
+            </button>
+            <button type="button" class="btn btn-secondary" data-artifact="passport.json" disabled>
+              ⬇ Паспорт (.json)
+            </button>
+            <button type="button" class="btn btn-secondary" data-artifact="recipe.json" disabled>
+              ⬇ Рецепт (.json)
+            </button>
+          </div>
+        </section>
+
+        <section class="card" id="verification-section">
+          <div class="card-head-row">
+            <h2>3. Карточка проверки конструктора</h2>
+            <span id="attention-badge" class="pill pill-muted">Нет данных</span>
+          </div>
+
+          <div id="manual-checks-wrap" class="checks-list" hidden></div>
+          <div id="notes-wrap" class="notes-box" hidden></div>
+
+          <div
+            id="dims-region"
+            class="table-wrapper"
+            tabindex="0"
+            role="region"
+            aria-labelledby="dims-caption"
+            hidden
+          >
+            <table id="dims-table">
+              <caption id="dims-caption">Распознанные размеры паспорта ЕСКД</caption>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Размер / элемент</th>
+                  <th>Надпись ЕСКД</th>
+                  <th>Значение</th>
+                  <th>Ед.</th>
+                  <th>Чтение</th>
+                  <th>Привязка</th>
+                </tr>
+              </thead>
+              <tbody id="dims-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="drawing-dialog" class="drawing-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-bar">
+        <h3 id="dialog-title">Исходный чертёж</h3>
+        <button id="close-dialog-btn" type="button" class="btn btn-secondary btn-sm">Закрыть</button>
+      </div>
+      <div class="dialog-body">
+        <img id="dialog-image" alt="Увеличенный чертёж детали" />
+      </div>
+    </dialog>
+
+    <script type="module" src="/static/app.js?v=3"></script>
+  </body>
+</html>

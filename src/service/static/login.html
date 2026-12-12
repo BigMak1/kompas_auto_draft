@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Вход — КОМПАС-3D · AI Auto-Draft</title>
+    <link rel="stylesheet" href="/static/styles.css?v=3" />
+  </head>
+  <body class="login-body">
+    <main class="login-shell">
+      <section class="login-card" aria-labelledby="login-heading">
+        <div class="login-brand">
+          <div class="brand-badge" aria-hidden="true">3D</div>
+          <div>
+            <h1 id="login-heading">КОМПАС-3D · AI Auto-Draft</h1>
+            <p class="muted-hint">Демонстрационный стенд генерации 3D-моделей STEP/STL по чертежу</p>
+          </div>
+        </div>
+
+        <form id="login-form" action="/api/v1/auth/login" method="POST" class="login-form">
+          <input type="hidden" id="next-input" name="next" value="/" />
+
+          <div class="field-stack">
+            <label for="username">Логин</label>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="next"
+              required
+            />
+          </div>
+
+          <div class="field-stack">
+            <label for="password">Пароль</label>
+            <div class="login-pwd-row">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                enterkeyhint="done"
+                required
+              />
+              <button
+                id="toggle-pwd-btn"
+                type="button"
+                class="btn btn-secondary"
+                aria-pressed="false"
+                aria-label="Показать пароль"
+              >
+                Показать
+              </button>
+            </div>
+          </div>
+
+          <p id="login-error" class="login-error" role="alert" hidden></p>
+
+          <button id="login-submit" type="submit" class="btn btn-primary btn-block">Войти в стенд</button>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="/static/login.js?v=3"></script>
+  </body>
+</html>

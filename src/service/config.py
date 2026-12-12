@@ -28,6 +28,25 @@ def _env_float(name: str, default: float) -> float:
     return float(raw) if raw is not None else default
 
 
+def _env_users() -> dict[str, str]:
+    users: dict[str, str] = {}
+    raw_list = _env_str("KOMPAS_AUTH_USERS")
+    if raw_list:
+        for pair in raw_list.split(","):
+            if ":" not in pair:
+                continue
+            username, password = pair.split(":", 1)
+            username = username.strip()
+            password = password.strip()
+            if username and password:
+                users[username] = password
+    single_user = _env_str("KOMPAS_AUTH_USER")
+    single_password = _env_str("KOMPAS_AUTH_PASSWORD")
+    if single_user and single_password:
+        users[single_user] = single_password
+    return users
+
+
 class ServiceSettings(StrictSettings):
     host: str = "127.0.0.1"
     port: int = Field(default=8000, ge=1, le=65535)
@@ -37,6 +56,10 @@ class ServiceSettings(StrictSettings):
     reasoning_effort: Literal["low", "medium", "high"] = "medium"
     image_detail: Literal["low", "high", "auto"] = "high"
     api_key: str | None = None
+    auth_users: dict[str, str] = Field(default_factory=dict)
+    session_secret: str | None = None
+    session_ttl_seconds: int = Field(default=7 * 24 * 3600, ge=60)
+    daily_openai_limit: int = Field(default=20, ge=0)
     max_concurrent_vlm: int = Field(default=4, ge=1, le=64)
     max_concurrent_cad: int = Field(default=4, ge=1, le=64)
     max_queue_size: int = Field(default=32, ge=1, le=1000)
@@ -68,6 +91,10 @@ class ServiceSettings(StrictSettings):
             reasoning_effort=_env_str("KOMPAS_REASONING_EFFORT", "medium"),  # type: ignore[arg-type]
             image_detail=_env_str("KOMPAS_IMAGE_DETAIL", "high"),  # type: ignore[arg-type]
             api_key=_env_str("KOMPAS_SERVICE_API_KEY"),
+            auth_users=_env_users(),
+            session_secret=_env_str("KOMPAS_SESSION_SECRET"),
+            session_ttl_seconds=_env_int("KOMPAS_SESSION_TTL_SECONDS", 7 * 24 * 3600),
+            daily_openai_limit=_env_int("KOMPAS_DAILY_OPENAI_LIMIT", 20),
             max_concurrent_vlm=_env_int("KOMPAS_MAX_CONCURRENT_VLM", 4),
             max_concurrent_cad=_env_int("KOMPAS_MAX_CONCURRENT_CAD", 4),
             max_queue_size=_env_int("KOMPAS_MAX_QUEUE_SIZE", 32),

@@ -34,6 +34,10 @@ package = false
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+filterwarnings = [
+    "ignore:The ``noload`` loader strategy is deprecated:sqlalchemy.exc.SADeprecationWarning:mlflow.*",
+    "ignore:For backward compatibility, 'str' dtypes are included by select_dtypes:pandas.errors.Pandas4Warning:mlflow.*",
+]
 
 [tool.ruff]
 line-length = 110

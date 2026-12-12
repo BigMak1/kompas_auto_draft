@@ -121,6 +121,11 @@ def test_service_health_ready_and_auth(tmp_path: Path, monkeypatch: pytest.Monke
             )
             assert ok_auth.status_code == 200
 
+            openapi = (await client.get("/openapi.json")).json()
+            schemes = openapi["components"]["securitySchemes"]
+            assert "APIKeyHeader" in schemes
+            assert schemes["APIKeyHeader"]["name"] == "X-API-Key"
+
     asyncio.run(run())
 
 
@@ -269,5 +274,149 @@ def test_service_deterministic_build_endpoint(tmp_path: Path) -> None:
             step_resp = await client.get(payload["artifacts"]["model.step"])
             assert step_resp.status_code == 200
             assert json.loads((await client.get(payload["artifacts"]["recipe.json"])).text) == RECIPE
+
+    asyncio.run(run())
+
+
+def test_service_web_ui_samples_and_mode_override(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    settings = ServiceSettings(
+        vlm_mode="replay",
+        api_key="ui-secret",
+        storage_dir=tmp_path / "jobs",
+    )
+    app = create_app(settings)
+
+    async def run() -> None:
+        transport = httpx.ASGITransport(app=app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+            home = await client.get("/")
+            assert home.status_code == 200
+            assert "<progress" in home.text
+            assert home.headers["x-content-type-options"] == "nosniff"
+            assert home.headers["x-frame-options"] == "DENY"
+
+            assert (await client.get("/static/styles.css")).status_code == 200
+            assert (await client.get("/static/app.js")).status_code == 200
+
+            assert (await client.get("/api/v1/samples")).status_code == 401
+            samples_resp = await client.get("/api/v1/samples", headers={"X-API-Key": "ui-secret"})
+            assert samples_resp.status_code == 200
+            items = samples_resp.json()["items"]
+            assert len(items) == 15
+            assert all("target_mesh" not in item for item in items)
+
+            png_resp = await client.get("/api/v1/samples/KF0030/png", headers={"X-API-Key": "ui-secret"})
+            assert png_resp.status_code == 200 and png_resp.headers["content-type"] == "image/png"
+
+            # Переключатель в режим openai без ключа возвращает 503 до вызова API.
+            no_key = await client.post(
+                "/api/v1/generate",
+                headers={"X-API-Key": "ui-secret"},
+                files={"file": ("KF0030.png", png_resp.content, "image/png")},
+                data={"vlm_mode": "openai"},
+            )
+            assert no_key.status_code == 503
+
+            # Явное указание vlm_mode=replay возвращает полную карточку с dimensions.
+            ok_replay = await client.post(
+                "/api/v1/generate",
+                headers={"X-API-Key": "ui-secret"},
+                files={"file": ("KF0030.png", png_resp.content, "image/png")},
+                data={"vlm_mode": "replay"},
+            )
+            assert ok_replay.status_code == 200
+            body = ok_replay.json()
+            assert body["vlm_mode"] == "replay"
+            card_resp = await client.get(body["artifacts"]["card.json"], headers={"X-API-Key": "ui-secret"})
+            assert card_resp.status_code == 200
+            assert len(card_resp.json()["dimensions"]) > 0
+
+    asyncio.run(run())
+
+
+def test_service_login_session_cookie_and_daily_quota(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-offline-quota-test")
+    settings = ServiceSettings(
+        vlm_mode="replay",
+        auth_users={"reviewer": "Kompas-Test-2026", "admin": "Admin-Test-2026"},
+        api_key="cli-secret-key",
+        session_secret="unit-test-hmac-secret",
+        daily_openai_limit=1,
+        storage_dir=tmp_path / "jobs",
+    )
+    app = create_app(settings)
+
+    async def run() -> None:
+        transport = httpx.ASGITransport(app=app)
+        async with httpx.AsyncClient(
+            transport=transport, base_url="http://test", follow_redirects=False
+        ) as client:
+            r_home = await client.get("/")
+            assert r_home.status_code == 303 and r_home.headers["location"] == "/login"
+            r_docs = await client.get("/docs")
+            assert r_docs.status_code == 303 and "/login?next=" in r_docs.headers["location"]
+            assert (await client.get("/login")).status_code == 200
+            assert (await client.get("/api/v1/auth/me")).status_code == 401
+            assert (await client.get("/openapi.json")).status_code == 401
+
+            bad = await client.post(
+                "/api/v1/auth/login",
+                json={"username": "reviewer", "password": "wrong"},
+            )
+            assert bad.status_code == 401
+
+            ok = await client.post(
+                "/api/v1/auth/login",
+                json={"username": "reviewer", "password": "Kompas-Test-2026"},
+            )
+            assert ok.status_code == 200
+            assert "kompas_session=" in ok.headers.get("set-cookie", "")
+            assert "httponly" in ok.headers.get("set-cookie", "").lower()
+
+            assert (await client.get("/")).status_code == 200
+            assert (await client.get("/docs")).status_code == 200
+            me = await client.get("/api/v1/auth/me")
+            assert me.status_code == 200
+            me_data = me.json()
+            assert me_data["username"] == "reviewer"
+            assert me_data["auth_method"] == "session"
+            assert me_data["openai_quota"]["limit"] == 1
+            assert me_data["openai_quota"]["remaining"] == 1
+
+            csrf = await client.post(
+                "/api/v1/build",
+                json=RECIPE,
+                headers={"Sec-Fetch-Site": "cross-site"},
+            )
+            assert csrf.status_code == 403
+
+            png = _png_bytes((320, 320))
+            rep = await client.post(
+                "/api/v1/generate",
+                files={"file": ("demo.png", png, "image/png")},
+                data={"vlm_mode": "replay"},
+            )
+            assert rep.status_code == 200
+            assert (await client.get("/api/v1/auth/me")).json()["openai_quota"]["remaining"] == 1
+
+            app.state.engine._increment_daily_openai_used()
+            blocked = await client.post(
+                "/api/v1/jobs",
+                files={"file": ("part.png", png, "image/png")},
+                data={"vlm_mode": "openai"},
+            )
+            assert blocked.status_code == 429
+            assert blocked.json()["detail"]["code"] == "daily_openai_limit_exceeded"
+
+            out = await client.post("/api/v1/auth/logout")
+            assert out.status_code == 200
+            assert (await client.get("/api/v1/auth/me")).status_code == 401
+
+            cli_me = await client.get("/api/v1/auth/me", headers={"X-API-Key": "cli-secret-key"})
+            assert cli_me.status_code == 200
+            assert cli_me.json()["openai_quota"]["unlimited"] is True
 
     asyncio.run(run())

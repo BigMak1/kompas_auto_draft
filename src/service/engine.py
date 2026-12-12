@@ -1,6 +1,7 @@
 """Оркестратор инференса: Input Gate, очередь, семафоры VLM/CAD и хранилище артефактов."""
 
 import asyncio
+import os
 import resource
 import sys
 import time
@@ -8,15 +9,21 @@ import uuid
 from dataclasses import dataclass, field
 from io import BytesIO
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from PIL import Image, UnidentifiedImageError
 
 from src.cad.worker import build_recipe
-from src.core.utils import ROOT, atomic, error_details, redact, sha256_bytes, write_json
+from src.core.utils import ROOT, atomic, error_details, read_json, redact, sha256_bytes, write_json
 from src.llm.image import prepare_image
 from src.schemas.recipe import Recipe
-from src.service.backends import StageFailure, VlmBackend, build_backend
+from src.service.backends import (
+    OpenAIVlmBackend,
+    ReplayVlmBackend,
+    StageFailure,
+    VlmBackend,
+    build_backend,
+)
 from src.service.card import build_verification_card
 from src.service.config import ServiceSettings
 
@@ -102,8 +109,11 @@ class InferenceEngine:
     ) -> None:
         self.settings = settings
         self.root = root
+        self._custom_backend = backend is not None
         self.backend = backend or build_backend(settings, root=root)
+        self._backends_by_mode: dict[str, VlmBackend] = {self.backend.mode: self.backend}
         self.settings.storage_dir.mkdir(parents=True, exist_ok=True)
+        self.quota_path = self.settings.storage_dir / "openai_daily_quota.json"
         self.vlm_semaphore = asyncio.Semaphore(settings.max_concurrent_vlm)
         self.cad_semaphore = asyncio.Semaphore(settings.max_concurrent_cad)
         self.jobs: dict[str, JobState] = {}
@@ -186,6 +196,92 @@ class InferenceEngine:
     def _persist_job(self, job: JobState) -> None:
         write_json(job.job_dir / "job.json", job.to_dict())
 
+    def _select_backend(self, vlm_mode_override: Literal["openai", "replay"] | None) -> VlmBackend:
+        if vlm_mode_override is None or self._custom_backend:
+            return self.backend
+        if vlm_mode_override == "openai":
+            if (
+                self.settings.vlm_base_url.rstrip("/") == "https://api.openai.com/v1"
+                and not os.environ.get("OPENAI_API_KEY", "").strip()
+            ):
+                raise InputGateError(
+                    "На сервере не настроен OPENAI_API_KEY для боевого режима openai",
+                    code="openai_key_missing",
+                    status_code=503,
+                )
+            if "openai" not in self._backends_by_mode:
+                self._backends_by_mode["openai"] = OpenAIVlmBackend(self.settings, root=self.root)
+            return self._backends_by_mode["openai"]
+        if "replay" not in self._backends_by_mode:
+            self._backends_by_mode["replay"] = ReplayVlmBackend(self.settings, root=self.root)
+        return self._backends_by_mode["replay"]
+
+    def list_samples(self) -> list[dict[str, str]]:
+        """Возвращает безопасный список чертежей из data/manifest.json без target_mesh."""
+        manifest_path = self.root / "data/manifest.json"
+        if not manifest_path.is_file():
+            return []
+        manifest = read_json(manifest_path)
+        items: list[dict[str, str]] = []
+        for entry in manifest.get("items", []):
+            pair_id = str(entry.get("pair_id", "")).upper()
+            rel_png = str((entry.get("input_png") or {}).get("path", ""))
+            if not pair_id or not rel_png:
+                continue
+            if not (self.root / "data" / rel_png).is_file():
+                continue
+            items.append(
+                {
+                    "pair_id": pair_id,
+                    "name": str(entry.get("name") or pair_id),
+                    "split": str(entry.get("split") or "dev"),
+                    "orientation": str(entry.get("orientation") or ""),
+                }
+            )
+        items.sort(key=lambda item: (0 if item["split"] == "val" else 1, item["pair_id"]))
+        return items
+
+    def get_sample_png_path(self, pair_id: str) -> Path:
+        target = pair_id.strip().upper()
+        for item in self.list_samples():
+            if item["pair_id"] == target:
+                return self.root / "data/input" / f"{target}.png"
+        raise FileNotFoundError(f"Пример {pair_id} не найден")
+
+    @staticmethod
+    def _current_utc_day() -> str:
+        return time.strftime("%Y-%m-%d", time.gmtime())
+
+    def _read_daily_openai_used(self) -> int:
+        today = self._current_utc_day()
+        if not self.quota_path.is_file():
+            return 0
+        try:
+            data = read_json(self.quota_path)
+            if data.get("date") == today:
+                return max(0, int(data.get("used", 0)))
+        except (OSError, ValueError, TypeError):
+            return 0
+        return 0
+
+    def _increment_daily_openai_used(self) -> int:
+        today = self._current_utc_day()
+        used = self._read_daily_openai_used() + 1
+        write_json(self.quota_path, {"date": today, "used": used})
+        return used
+
+    def openai_quota_snapshot(self, principal: str | None = None) -> dict[str, Any]:
+        limit = self.settings.daily_openai_limit
+        used = self._read_daily_openai_used()
+        unlimited = limit <= 0 or principal in {"admin", "__api_key__"}
+        return {
+            "date_utc": self._current_utc_day(),
+            "limit": None if unlimited else limit,
+            "used": used,
+            "remaining": None if unlimited else max(0, limit - used),
+            "unlimited": unlimited,
+        }
+
     def submit_drawing_job(
         self,
         *,
@@ -193,6 +289,8 @@ class InferenceEngine:
         filename: str,
         orientation: str | None = None,
         pair_id: str | None = None,
+        vlm_mode_override: Literal["openai", "replay"] | None = None,
+        principal: str | None = None,
     ) -> tuple[JobState, asyncio.Task[JobState]]:
         gate_started = time.monotonic()
         if self.active_count() >= self.settings.max_queue_size:
@@ -200,11 +298,24 @@ class InferenceEngine:
             raise QueueFullError(
                 f"Очередь сервиса заполнена ({self.settings.max_queue_size} активных задач). Повторите позже."
             )
+        chosen_backend = self._select_backend(vlm_mode_override)
         try:
             raw_meta = self._validate_input_gate(raw_bytes, filename)
         except InputGateError:
             self.counters["jobs_rejected"] += 1
             raise
+
+        if chosen_backend.mode == "openai":
+            quota = self.openai_quota_snapshot(principal)
+            if not quota["unlimited"] and int(quota["remaining"] or 0) <= 0:
+                self.counters["jobs_rejected"] += 1
+                raise InputGateError(
+                    f"Исчерпан суточный лимит живых запросов OpenAI ({quota['limit']} в сутки). "
+                    "Переключите режим на «Быстрое демо (Replay)».",
+                    code="daily_openai_limit_exceeded",
+                    status_code=429,
+                )
+            self._increment_daily_openai_used()
 
         job_id = uuid.uuid4().hex[:12]
         job_dir = self.settings.storage_dir / job_id
@@ -212,7 +323,7 @@ class InferenceEngine:
         input_path = job_dir / "input.png"
         atomic(input_path, raw_bytes)
         image_b64, image_info = prepare_image(input_path, self.settings.max_image_side_px)
-        resolved_orientation, resolved_pair = self.backend.resolve_orientation(
+        resolved_orientation, resolved_pair = chosen_backend.resolve_orientation(
             explicit_orientation=orientation,
             image_sha256=raw_meta["sha256"],
             pair_id=pair_id,
@@ -223,7 +334,7 @@ class InferenceEngine:
             job_id=job_id,
             kind="drawing_to_cad",
             status="queued",
-            vlm_mode=self.backend.mode,
+            vlm_mode=chosen_backend.mode,
             created_at_unix=time.time(),
             job_dir=job_dir,
             pair_id=resolved_pair,
@@ -236,13 +347,25 @@ class InferenceEngine:
         self._persist_job(job)
 
         task = asyncio.create_task(
-            self._run_drawing_job(job=job, image_b64=image_b64, image_sha256=raw_meta["sha256"])
+            self._run_drawing_job(
+                job=job,
+                backend=chosen_backend,
+                image_b64=image_b64,
+                image_sha256=raw_meta["sha256"],
+            )
         )
         self.tasks[job_id] = task
         task.add_done_callback(lambda _: self.tasks.pop(job_id, None))
         return job, task
 
-    async def _run_drawing_job(self, *, job: JobState, image_b64: str, image_sha256: str) -> JobState:
+    async def _run_drawing_job(
+        self,
+        *,
+        job: JobState,
+        backend: VlmBackend,
+        image_b64: str,
+        image_sha256: str,
+    ) -> JobState:
         started = time.monotonic()
         try:
             assert job.orientation is not None
@@ -253,7 +376,7 @@ class InferenceEngine:
                 try:
                     job.status = "reading_passport"
                     self._persist_job(job)
-                    stage1 = await self.backend.run_passport(
+                    stage1 = await backend.run_passport(
                         image_b64=image_b64,
                         image_sha256=image_sha256,
                         orientation=job.orientation,
@@ -269,7 +392,7 @@ class InferenceEngine:
 
                     job.status = "building_recipe"
                     self._persist_job(job)
-                    stage2 = await self.backend.run_recipe(
+                    stage2 = await backend.run_recipe(
                         passport=passport,
                         image_sha256=image_sha256,
                         orientation=job.orientation,
