@@ -1,0 +1,49 @@
+services:
+  inference-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    platform: linux/amd64
+    container_name: kompas-auto-draft-api
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      KOMPAS_HOST: "0.0.0.0"
+      KOMPAS_PORT: "8000"
+      KOMPAS_VLM_MODE: "${KOMPAS_VLM_MODE:-auto}"
+      KOMPAS_VLM_BASE_URL: "${KOMPAS_VLM_BASE_URL:-https://api.openai.com/v1}"
+      KOMPAS_VLM_MODEL: "${KOMPAS_VLM_MODEL:-gpt-6.1-sol}"
+      KOMPAS_MAX_CONCURRENT_VLM: "${KOMPAS_MAX_CONCURRENT_VLM:-4}"
+      KOMPAS_MAX_CONCURRENT_CAD: "${KOMPAS_MAX_CONCURRENT_CAD:-4}"
+      KOMPAS_MAX_QUEUE_SIZE: "${KOMPAS_MAX_QUEUE_SIZE:-32}"
+      KOMPAS_STORAGE_DIR: "/app/logs/service_jobs"
+    volumes:
+      - ./logs/service_jobs:/app/logs/service_jobs
+    restart: unless-stopped
+
+  mlflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    platform: linux/amd64
+    container_name: kompas-auto-draft-mlflow
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - ./mlflow:/app/mlflow
+      - ./logs:/app/logs
+    command:
+      - uv
+      - run
+      - --no-sync
+      - python
+      - -m
+      - src.tracking
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+    restart: unless-stopped

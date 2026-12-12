@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Вход — КОМПАС · Чертёж → 3D</title>
+    <link rel="stylesheet" href="/static/styles.css?v=4" />
+  </head>
+  <body class="login-body">
+    <main class="login-shell">
+      <div class="login-stack">
+        <header class="login-brand">
+          <div class="brand-mark brand-mark-lg" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M12 2.5 20.5 7.25v9.5L12 21.5 3.5 16.75v-9.5L12 2.5Z" />
+              <path d="M12 21.5V12" />
+              <path d="M20.5 7.25 12 12 3.5 7.25" />
+            </svg>
+          </div>
+          <h1 id="login-heading">КОМПАС · Чертёж → 3D</h1>
+          <p class="login-subtitle">Преобразование чертежа PNG в твердотельную модель STEP</p>
+        </header>
+
+        <section class="login-card" aria-labelledby="login-heading">
+          <form id="login-form" action="/api/v1/auth/login" method="POST" class="login-form">
+            <input type="hidden" id="next-input" name="next" value="/" />
+
+            <div class="field-stack">
+              <label for="username">Логин</label>
+              <input
+                id="username"
+                name="username"
+                type="text"
+                autocomplete="username"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="next"
+                required
+              />
+            </div>
+
+            <div class="field-stack">
+              <div class="field-label-row">
+                <label for="password">Пароль</label>
+                <button
+                  id="toggle-pwd-btn"
+                  type="button"
+                  class="link-btn"
+                  aria-pressed="false"
+                  aria-label="Показать пароль"
+                >
+                  Показать
+                </button>
+              </div>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                enterkeyhint="done"
+                required
+              />
+            </div>
+
+            <p id="login-error" class="inline-alert is-error" role="alert" hidden></p>
+
+            <button id="login-submit" type="submit" class="btn btn-primary btn-block">Войти</button>
+          </form>
+        </section>
+
+        <p class="login-footnote">Доступ для проверки проекта · Сессия сохраняется на 7 дней</p>
+      </div>
+    </main>
+
+    <script type="module" src="/static/login.js?v=4"></script>
+  </body>
+</html>
