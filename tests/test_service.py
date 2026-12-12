@@ -293,6 +293,8 @@ def test_service_web_ui_samples_and_mode_override(tmp_path: Path, monkeypatch: p
             home = await client.get("/")
             assert home.status_code == 200
             assert "<progress" in home.text
+            assert "КОМПАС · Чертёж → 3D" in home.text
+            assert "AI Auto-Draft" not in home.text
             assert home.headers["x-content-type-options"] == "nosniff"
             assert home.headers["x-frame-options"] == "DENY"
 
@@ -358,7 +360,10 @@ def test_service_login_session_cookie_and_daily_quota(
             assert r_home.status_code == 303 and r_home.headers["location"] == "/login"
             r_docs = await client.get("/docs")
             assert r_docs.status_code == 303 and "/login?next=" in r_docs.headers["location"]
-            assert (await client.get("/login")).status_code == 200
+            login_page = await client.get("/login")
+            assert login_page.status_code == 200
+            assert "КОМПАС · Чертёж → 3D" in login_page.text
+            assert "AI Auto-Draft" not in login_page.text
             assert (await client.get("/api/v1/auth/me")).status_code == 401
             assert (await client.get("/openapi.json")).status_code == 401
 

@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>КОМПАС-3D · AI Auto-Draft — генерация 3D по чертежу</title>
-    <link rel="stylesheet" href="/static/styles.css?v=3" />
+    <title>КОМПАС · Чертёж → 3D</title>
+    <link rel="stylesheet" href="/static/styles.css?v=4" />
     <script type="importmap">
       {
         "imports": {
@@ -17,251 +17,292 @@
   <body>
     <header class="topbar">
       <div class="topbar-inner">
-        <div class="brand">
-          <div class="brand-badge" aria-hidden="true">3D</div>
-          <div>
-            <h1>КОМПАС-3D · AI Auto-Draft</h1>
-            <p class="subtitle">Чертёж PNG → Паспорт ЕСКД → Рецепт → STEP + STL</p>
-          </div>
-        </div>
+        <button id="brand-home-btn" type="button" class="brand-btn">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            aria-hidden="true"
+          >
+            <path d="M12 2.5 20.5 7.25v9.5L12 21.5 3.5 16.75v-9.5L12 2.5Z" />
+            <path d="M12 21.5V12" />
+            <path d="M20.5 7.25 12 12 3.5 7.25" />
+          </svg>
+          <span class="brand-title">КОМПАС · Чертёж → 3D</span>
+        </button>
 
-        <div class="auth-panel">
-          <div id="session-panel" class="session-panel" hidden>
-            <span id="user-badge" class="pill pill-ok">Вход: —</span>
-            <span id="quota-badge" class="pill pill-neutral" role="status" aria-live="polite">
-              OpenAI: —
-            </span>
-            <a href="/docs" class="swagger-link" target="_blank" rel="noopener">Swagger API ↗</a>
-            <button id="logout-btn" type="button" class="btn btn-ghost btn-sm">Выйти</button>
+        <div class="topbar-right">
+          <div id="session-panel" class="session-bar" hidden>
+            <span id="user-badge" class="meta-user">—</span>
+            <span id="quota-badge" class="meta-quota" role="status" aria-live="polite"></span>
+            <a href="/docs" class="topbar-link" target="_blank" rel="noopener">API</a>
+            <button id="logout-btn" type="button" class="btn btn-secondary btn-sm">Выйти</button>
           </div>
 
-          <div id="apikey-panel" class="apikey-panel" hidden>
-            <div class="auth-field">
-              <label for="api-key-input">Ключ доступа (<code>X-API-Key</code>)</label>
-              <div class="password-wrap">
-                <input
-                  id="api-key-input"
-                  type="password"
-                  autocomplete="current-password"
-                  autocorrect="off"
-                  autocapitalize="none"
-                  spellcheck="false"
-                  enterkeyhint="done"
-                  placeholder="Вставьте X-API-Key"
-                />
-                <button
-                  id="toggle-key-btn"
-                  type="button"
-                  class="btn btn-ghost btn-icon"
-                  aria-pressed="false"
-                  aria-label="Показать ключ"
-                >
-                  Показать
-                </button>
-                <button id="connect-btn" type="button" class="btn btn-primary">Подключить</button>
-              </div>
-            </div>
-            <div class="topbar-meta">
-              <span id="auth-status" class="pill pill-muted" role="status" aria-live="polite">
-                Не подключено
-              </span>
-              <a href="/docs" class="swagger-link" target="_blank" rel="noopener">Swagger API ↗</a>
-            </div>
+          <div id="apikey-panel" class="apikey-bar" hidden>
+            <input
+              id="api-key-input"
+              type="password"
+              autocomplete="current-password"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="done"
+              placeholder="X-API-Key"
+              aria-label="Ключ доступа X-API-Key"
+            />
+            <button
+              id="toggle-key-btn"
+              type="button"
+              class="btn btn-ghost btn-sm"
+              aria-pressed="false"
+            >
+              Показать
+            </button>
+            <button id="connect-btn" type="button" class="btn btn-primary btn-sm">Подключить</button>
+            <span id="auth-status" class="auth-hint" role="status" aria-live="polite"></span>
+            <a href="/docs" class="topbar-link" target="_blank" rel="noopener">API</a>
           </div>
         </div>
       </div>
     </header>
 
-    <main class="workspace">
-      <section class="panel-column" aria-label="Загрузка чертежа и управление">
-        <section class="card">
-          <h2>1. Исходный чертёж и режим</h2>
+    <main class="app-main">
+      <!-- Состояние 1: Чистый экран загрузки -->
+      <section id="view-upload" data-step="upload" class="upload-stage" aria-label="Загрузка чертежа">
+        <div class="upload-container">
+          <div id="resume-result-bar" class="resume-bar" hidden>
+            <span id="resume-result-label">Готовая 3D-модель открыта в текущей сессии</span>
+            <button id="resume-result-btn" type="button" class="link-btn">Вернуться к 3D-сцене →</button>
+          </div>
 
-          <form id="draft-form" action="/api/v1/jobs" method="POST">
-            <fieldset class="mode-fieldset">
-              <legend>Режим инференса</legend>
-              <div class="mode-grid">
-                <label class="mode-option" for="mode-replay">
-                  <input id="mode-replay" type="radio" name="vlm_mode" value="replay" checked />
-                  <span class="mode-title">Быстрое демо (Replay)</span>
-                  <span class="mode-desc">0 токенов · эталоны 03_passport_only + реальная сборка CadQuery (~4 с)</span>
-                </label>
-                <label class="mode-option" for="mode-openai">
-                  <input id="mode-openai" type="radio" name="vlm_mode" value="openai" />
-                  <span class="mode-title">Боевой VLM (OpenAI)</span>
-                  <span class="mode-desc">2 вызова gpt-6.1-sol · любой чертёж с нуля (~80–150 с)</span>
-                </label>
+          <div class="upload-intro">
+            <h1>Построение 3D-модели по чертежу</h1>
+            <p class="lead">
+              Загрузите однолистовой чертёж PNG — на выходе получите твердотельную модель STEP и STL
+            </p>
+          </div>
+
+          <form id="draft-form" action="/api/v1/jobs" method="POST" class="upload-card">
+            <input
+              id="file-input"
+              name="file"
+              type="file"
+              accept="image/png"
+              class="visually-hidden"
+            />
+
+            <div id="drop-zone" class="drop-zone">
+              <div id="drop-empty" class="drop-empty">
+                <div class="drop-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path d="M12 16V4m0 0-4 4m4-4 4 4" />
+                    <path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" />
+                  </svg>
+                </div>
+                <p class="drop-title">Перетащите чертёж PNG сюда или выберите файл</p>
+                <p class="drop-hint">Однолистовой чертёж ЕСКД · до 20 МБ</p>
+                <button id="pick-file-btn" type="button" class="btn btn-secondary btn-sm">Выбрать PNG…</button>
               </div>
-            </fieldset>
 
-            <div class="samples-box">
+              <div id="drop-selected" class="drop-selected" hidden>
+                <img id="upload-preview-img" class="upload-thumb" alt="Предпросмотр выбранного чертежа" />
+                <div class="drop-selected-info">
+                  <p id="file-meta" class="file-meta-title">—</p>
+                  <p class="drop-hint">Готов к построению твердотельной модели</p>
+                  <div class="drop-selected-actions">
+                    <button id="upload-zoom-btn" type="button" class="btn btn-secondary btn-sm">Увеличить</button>
+                    <button id="replace-file-btn" type="button" class="btn btn-ghost btn-sm">Заменить…</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="samples-section" class="samples-section">
               <div class="samples-head">
-                <span class="samples-title">Примеры из датасета (val / dev)</span>
-                <span id="samples-hint" class="muted-hint">Подключите ключ для загрузки</span>
+                <span class="samples-label">Готовые примеры:</span>
+                <select id="samples-select" class="samples-select" aria-label="Выбрать готовый чертёж">
+                  <option value="">Загрузка списка…</option>
+                </select>
               </div>
-              <div id="samples-list" class="samples-list" aria-live="polite"></div>
+              <div id="featured-samples" class="featured-samples" aria-live="polite"></div>
             </div>
 
-            <div class="upload-box" id="drop-zone">
-              <label for="file-input" class="upload-label">
-                <strong>Выберите PNG-файл чертежа</strong> или перетащите его сюда
-              </label>
-              <input
-                id="file-input"
-                name="file"
-                type="file"
-                accept="image/png"
-                required
-              />
-              <p id="file-meta" class="muted-hint">Поддерживается статический однолистовой PNG до 20 МиБ</p>
-
-              <div id="preview-wrap" class="preview-wrap" hidden>
-                <img id="drawing-preview" alt="Предпросмотр загруженного чертежа" />
-                <button id="zoom-drawing-btn" type="button" class="btn btn-secondary btn-sm">
-                  Увеличить чертёж
-                </button>
+            <div class="upload-footer">
+              <div class="mode-wrap">
+                <span class="mode-caption">Режим:</span>
+                <div class="segmented" role="radiogroup" aria-label="Режим построения">
+                  <label class="seg-option" title="Быстрая сборка эталонной геометрии (~4 с) без расхода суточного лимита">
+                    <input id="mode-replay" type="radio" name="vlm_mode" value="replay" checked />
+                    <span>Демо · 4 с</span>
+                  </label>
+                  <label class="seg-option" title="Полное чтение любого чертежа (~1–2 мин), расходует 1 запуск из лимита">
+                    <input id="mode-openai" type="radio" name="vlm_mode" value="openai" />
+                    <span>Полный расчёт</span>
+                  </label>
+                </div>
               </div>
+
+              <button id="submit-btn" type="submit" class="btn btn-primary">
+                Построить 3D-модель →
+              </button>
             </div>
 
-            <details class="orientation-details">
-              <summary>Подсказка системы координат (orientation, необязательно)</summary>
-              <div class="field-stack">
-                <label for="orientation-input">Ось Z, база Z=0 и ориентир +Y</label>
+            <p id="upload-error" class="inline-alert is-error" role="alert" hidden></p>
+
+            <details class="coord-details">
+              <summary>Система координат (необязательно)</summary>
+              <div class="coord-body">
+                <label for="orientation-input" class="visually-hidden">Подсказка системы координат</label>
                 <textarea
                   id="orientation-input"
                   name="orientation"
-                  rows="3"
-                  placeholder="Оставьте пустым для автоподстановки (для деталей датасета подтянется из manifest.json)"
+                  rows="2"
+                  placeholder="Оставьте пустым — оси подбираются автоматически"
                 ></textarea>
               </div>
             </details>
-
-            <button id="submit-btn" type="submit" class="btn btn-accent btn-block">
-              Построить 3D-модель (STEP + STL)
-            </button>
           </form>
-        </section>
-
-        <section class="card">
-          <div class="progress-head">
-            <label for="job-progress" class="progress-title">Ход выполнения пайплайна</label>
-            <span id="timer-badge" class="pill pill-neutral">0.0 с</span>
-          </div>
-          <progress id="job-progress" max="100" value="0"></progress>
-          <p id="status-message" class="status-text" role="status" aria-live="polite">
-            Выберите пример или загрузите PNG чертежа для запуска.
-          </p>
-          <ol class="stages" aria-label="Этапы генерации">
-            <li id="stage-gate" data-state="idle">1. Input Gate</li>
-            <li id="stage-passport" data-state="idle">2. Паспорт ЕСКД</li>
-            <li id="stage-recipe" data-state="idle">3. CSG-рецепт</li>
-            <li id="stage-cad" data-state="idle">4. CadQuery STEP/STL</li>
-          </ol>
-        </section>
+        </div>
       </section>
 
-      <section class="viewer-column" aria-label="3D-просмотр и карточка проверки">
-        <section class="card viewer-card">
-          <div class="viewer-header">
-            <div>
-              <h2>2. 3D-модель (STL предпросмотр / STEP экспорт)</h2>
-              <p id="model-subtitle" class="muted-hint">ЛКМ — вращение · ПКМ — панорама · Колесо — зум</p>
+      <!-- Состояние 2: Спокойный экран расчёта -->
+      <section id="view-running" data-step="running" class="running-stage" aria-label="Построение модели" hidden>
+        <div class="running-card">
+          <div class="running-head">
+            <img id="running-preview-img" class="running-thumb" alt="Обрабатываемый чертёж" hidden />
+            <div class="running-meta">
+              <div class="running-title-row">
+                <h2 id="running-title">—</h2>
+                <span id="timer-badge" class="timer-mono">0.0 с</span>
+              </div>
+              <p id="status-message" class="status-text" role="status" aria-live="polite">
+                Подготовка чертежа…
+              </p>
             </div>
-            <div class="viewer-toolbar">
-              <button type="button" class="btn btn-secondary btn-sm" data-view="iso">Изометрия</button>
-              <button type="button" class="btn btn-secondary btn-sm" data-view="front">Спереди</button>
-              <button type="button" class="btn btn-secondary btn-sm" data-view="top">Сверху</button>
-              <button id="toggle-edges-btn" type="button" class="btn btn-secondary btn-sm" aria-pressed="true">
-                Рёбра
+          </div>
+
+          <progress id="job-progress" max="100" value="0"></progress>
+
+          <div class="running-foot">
+            <span id="running-stage-hint" class="running-stage-hint">Этап 1 из 3</span>
+            <button id="cancel-poll-btn" type="button" class="link-btn">Вернуться к выбору чертежа</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Состояние 3: Просторный 3D-холст -->
+      <section id="view-result" data-step="result" class="result-stage" aria-label="Готовая 3D-модель" hidden>
+        <div class="result-shell">
+          <div class="result-bar">
+            <div class="result-bar-left">
+              <button id="new-drawing-btn" type="button" class="btn btn-secondary btn-sm">
+                ← Новый чертёж
               </button>
-              <button id="toggle-wire-btn" type="button" class="btn btn-secondary btn-sm" aria-pressed="false">
-                Каркас
+              <div class="result-identity">
+                <span id="result-title" class="result-title">—</span>
+                <span id="result-specs" class="result-specs">—</span>
+              </div>
+            </div>
+
+            <div class="result-bar-right" id="downloads-bar">
+              <button
+                id="toggle-dims-btn"
+                type="button"
+                class="btn btn-secondary btn-sm"
+                aria-expanded="false"
+                aria-controls="dims-drawer"
+              >
+                <span id="toggle-dims-label">Размеры (0)</span>
+                <span id="dims-warn-dot" class="warn-dot" hidden aria-hidden="true"></span>
+              </button>
+
+              <details id="files-menu" class="files-dropdown">
+                <summary class="btn btn-secondary btn-sm">Файлы ▾</summary>
+                <div class="files-menu-list" role="menu">
+                  <button type="button" class="menu-item" data-artifact="passport.json" disabled>
+                    Паспорт чертежа (.json)
+                  </button>
+                  <button type="button" class="menu-item" data-artifact="recipe.json" disabled>
+                    Рецепт сборки (.json)
+                  </button>
+                  <button type="button" class="menu-item" data-artifact="card.md" disabled>
+                    Карточка проверки (.md)
+                  </button>
+                </div>
+              </details>
+
+              <button type="button" class="btn btn-secondary btn-sm" data-artifact="model.stl" disabled>
+                STL
+              </button>
+
+              <button type="button" class="btn btn-primary btn-sm" data-artifact="model.step" disabled>
+                ⬇ Скачать STEP
               </button>
             </div>
           </div>
 
-          <div id="viewer-canvas-wrap" class="viewer-canvas-wrap">
-            <div id="viewer-placeholder" class="viewer-placeholder">
-              Здесь появится интерактивная 3D-модель после завершения сборки.
-            </div>
-          </div>
+          <div class="result-workspace">
+            <!-- Левая панель сравнения с исходным чертежом -->
+            <aside id="compare-pane" class="side-pane side-pane-left" aria-label="Сравнение с чертежом" hidden>
+              <div class="side-pane-head">
+                <span class="side-pane-title">Исходный чертёж</span>
+                <div class="side-pane-actions">
+                  <button id="compare-fullscreen-btn" type="button" class="link-btn">На весь экран</button>
+                  <button id="close-compare-btn" type="button" class="icon-close-btn" aria-label="Скрыть чертёж">✕</button>
+                </div>
+              </div>
+              <div class="compare-body">
+                <img id="compare-img" alt="Исходный чертёж детали" />
+              </div>
+            </aside>
 
-          <div class="metrics-grid" id="metrics-grid">
-            <div class="metric-item">
-              <span class="metric-label">Объём</span>
-              <strong id="m-volume">—</strong>
-            </div>
-            <div class="metric-item">
-              <span class="metric-label">Габариты (ΔX × ΔY × ΔZ)</span>
-              <strong id="m-bounds">—</strong>
-            </div>
-            <div class="metric-item">
-              <span class="metric-label">Операции CSG</span>
-              <strong id="m-ops">—</strong>
-            </div>
-            <div class="metric-item">
-              <span class="metric-label">Токены VLM (вх / вых)</span>
-              <strong id="m-tokens">—</strong>
-            </div>
-            <div class="metric-item">
-              <span class="metric-label">Время (CAD / всего)</span>
-              <strong id="m-time">—</strong>
-            </div>
-          </div>
+            <!-- Основная 3D-сцена -->
+            <div class="viewer-stage">
+              <div id="viewer-canvas-wrap" class="viewer-canvas-wrap">
+                <div id="viewer-placeholder" class="viewer-placeholder">
+                  Загрузка 3D-модели…
+                </div>
+              </div>
 
-          <div class="downloads-bar" id="downloads-bar">
-            <button type="button" class="btn btn-primary" data-artifact="model.step" disabled>
-              ⬇ Скачать STEP для КОМПАС-3D
-            </button>
-            <button type="button" class="btn btn-secondary" data-artifact="model.stl" disabled>
-              ⬇ STL
-            </button>
-            <button type="button" class="btn btn-secondary" data-artifact="card.md" disabled>
-              ⬇ Карточка (.md)
-            </button>
-            <button type="button" class="btn btn-secondary" data-artifact="passport.json" disabled>
-              ⬇ Паспорт (.json)
-            </button>
-            <button type="button" class="btn btn-secondary" data-artifact="recipe.json" disabled>
-              ⬇ Рецепт (.json)
-            </button>
-          </div>
-        </section>
+              <div class="viewer-hud" role="toolbar" aria-label="Ракурс 3D-модели">
+                <button type="button" class="hud-btn" data-view="iso" aria-pressed="true">Изометрия</button>
+                <button type="button" class="hud-btn" data-view="front" aria-pressed="false">Спереди</button>
+                <button type="button" class="hud-btn" data-view="top" aria-pressed="false">Сверху</button>
+                <span class="hud-sep" aria-hidden="true"></span>
+                <button id="toggle-edges-btn" type="button" class="hud-btn" aria-pressed="true">Рёбра</button>
+                <button id="toggle-wire-btn" type="button" class="hud-btn" aria-pressed="false">Каркас</button>
+              </div>
 
-        <section class="card" id="verification-section">
-          <div class="card-head-row">
-            <h2>3. Карточка проверки конструктора</h2>
-            <span id="attention-badge" class="pill pill-muted">Нет данных</span>
-          </div>
+              <button id="thumb-compare-btn" type="button" class="viewer-thumb-card" hidden>
+                <img id="thumb-img" alt="Миниатюра чертежа" />
+                <span id="thumb-label">Чертёж · сравнить</span>
+              </button>
 
-          <div id="manual-checks-wrap" class="checks-list" hidden></div>
-          <div id="notes-wrap" class="notes-box" hidden></div>
+              <span class="viewer-hint">ЛКМ — вращение · ПКМ — панорама · Колесо — зум</span>
+            </div>
 
-          <div
-            id="dims-region"
-            class="table-wrapper"
-            tabindex="0"
-            role="region"
-            aria-labelledby="dims-caption"
-            hidden
-          >
-            <table id="dims-table">
-              <caption id="dims-caption">Распознанные размеры паспорта ЕСКД</caption>
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Размер / элемент</th>
-                  <th>Надпись ЕСКД</th>
-                  <th>Значение</th>
-                  <th>Ед.</th>
-                  <th>Чтение</th>
-                  <th>Привязка</th>
-                </tr>
-              </thead>
-              <tbody id="dims-tbody"></tbody>
-            </table>
+            <!-- Правая выдвижная панель размеров и проверки -->
+            <aside id="dims-drawer" class="side-pane side-pane-right" aria-label="Размеры с чертежа" hidden>
+              <div class="side-pane-head">
+                <div>
+                  <h2 class="side-pane-title">Размеры с чертежа</h2>
+                  <p id="attention-badge" class="attention-line">Нет данных</p>
+                </div>
+                <button id="close-dims-btn" type="button" class="btn btn-secondary btn-sm">Закрыть</button>
+              </div>
+
+              <div class="drawer-scroll">
+                <div id="manual-checks-wrap" class="checks-list" hidden></div>
+                <div id="notes-wrap" class="notes-block" hidden></div>
+                <ul id="dims-list" class="dims-list"></ul>
+              </div>
+            </aside>
           </div>
-        </section>
+        </div>
       </section>
     </main>
 
@@ -275,6 +316,6 @@
       </div>
     </dialog>
 
-    <script type="module" src="/static/app.js?v=3"></script>
+    <script type="module" src="/static/app.js?v=4"></script>
   </body>
 </html>

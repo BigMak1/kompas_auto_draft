@@ -17,6 +17,7 @@ toggleBtn.addEventListener('click', () => {
   passwordInput.type = showing ? 'password' : 'text';
   toggleBtn.setAttribute('aria-pressed', String(!showing));
   toggleBtn.textContent = showing ? 'Показать' : 'Скрыть';
+  toggleBtn.setAttribute('aria-label', showing ? 'Показать пароль' : 'Скрыть пароль');
 });
 
 for (const input of [usernameInput, passwordInput]) {
