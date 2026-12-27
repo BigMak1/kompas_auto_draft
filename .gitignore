@@ -27,6 +27,7 @@ __pycache__/
 # Локальные прогоны и данные прежних этапов
 runs/
 kompas_data/
+/notebooks/
 
 # macOS
 .DS_Store
