@@ -29,5 +29,9 @@ runs/
 kompas_data/
 /notebooks/
 
+# Результаты baseline добавляются в следующих заданиях
+/run/
+/results/
+
 # macOS
 .DS_Store
