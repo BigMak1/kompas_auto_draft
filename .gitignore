@@ -1,17 +1,16 @@
-# AI
+# Локальный архив прежних этапов и настройки инструментов
+.local-archive/
+artifacts/
 .ai/
 .claude
 mcp/
-/.codex/
-/AGENTS.md
-
-# Локальные настройки
-/.env
-
-# Локальные материалы других домашних работ и экспериментов
-/.local-archive/
-/artifacts/
-/notebooks/
+.codex
+.mcp.json
+vendor/
+AGENTS.md
+.env
+.env.*
+!.env.example
 
 # KOMPAS: временные файлы-блокировки открытых документов
 ~$*
@@ -22,3 +21,13 @@ __pycache__/
 *.py[cod]
 .ruff_cache/
 .pytest_cache/
+.hw01-work/
+.ipynb_checkpoints/
+
+# Локальные прогоны и данные прежних этапов
+runs/
+kompas_data/
+/notebooks/
+
+# macOS
+.DS_Store
