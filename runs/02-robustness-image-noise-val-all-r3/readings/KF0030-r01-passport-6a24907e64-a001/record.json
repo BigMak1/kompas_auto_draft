@@ -1,0 +1,65 @@
+{
+  "kind": "reading",
+  "stage": "passport",
+  "stage_key": "passport-6a24907e64",
+  "pair_id": "KF0030",
+  "repeat": 1,
+  "status": "success",
+  "input": {
+    "name": "KF0030.png",
+    "sha256": "2314fecf9bc132dc29fd13a5694faa043a1ba1668bc95b0fff99b9d10ada8757",
+    "original_bytes": 135938,
+    "original_size": [
+      2487,
+      1761
+    ],
+    "sent_size": [
+      2487,
+      1761
+    ],
+    "mode": "RGB",
+    "perturbation": {
+      "max_side_override": null,
+      "gaussian_noise_std": 25.0,
+      "jpeg_quality": null,
+      "seed": 20261128
+    },
+    "sent_bytes": 7726382,
+    "sent_sha256": "6a24907e642b31e63adcf68a86c9260cf3b568d2a4a8f89fce02fb3bf4f26216",
+    "resized": false
+  },
+  "orientation": "Ось фланца и центрального отверстия совпадает с Z, её центр в XY — (0, 0). База Z=0 — левый крайний торец широкого фланца на продольном разрезе слева, со входами цековок, согласно примечанию на листе. +Z идёт вправо по разрезу, к выступающей втулочной части. Ось самого верхнего отверстия с цековкой на торцевом виде находится на положительной полуоси Y (X=0). Этот вид показан от базы вдоль +Z: +X влево, +Y вверх.",
+  "usage": {
+    "input_tokens": 5246,
+    "input_tokens_details": {
+      "cache_write_tokens": 5243,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 5243
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 5287,
+    "output_tokens_details": {
+      "reasoning_tokens": 1362
+    },
+    "total_tokens": 10533
+  },
+  "http_responses": 1,
+  "request_id": "req_0a4d9321ef3044f08437b12e6d6ff596",
+  "http_status": 200,
+  "response_id": "resp_0268f181940e8fe0016b0aaa4d9d0487d2954b70a3d9b45d75",
+  "response_status": "completed",
+  "returned_model": "gpt-6.1-sol",
+  "api_error": null,
+  "incomplete_details": null,
+  "seconds": 85.41427070799546,
+  "trace_id": "tr-05f84b3512bbe9bc592d89d0144770ce",
+  "files": {
+    "debug/request.json": "ca24727b6d3f0a15c7bed4686d01eb59379c0011fa0e64cfea8c915effa982c2",
+    "debug/response.json": "5aaca06ae487e5ca7989f5ff2add30cb388c0b41fbb71cd1a507e9511f098d32",
+    "debug/stage.json": "bf675d3e7d63d681e6545e69881741542fbc9aea567f099b7f0da59f6b5cb78d",
+    "passport.json": "b69828ceda369d827851abf80ceed1fb441157351251e3b06bbfe558044163b7",
+    "run.log": "d85df5d2c4e226937f4c1a84fb285bf70998d208b74fb4885e2cf4ed590ba558"
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "schema_version": "drawing-passport-2",
+  "views": [
+    {
+      "id": "v1",
+      "label": "Продольный вид",
+      "kind": "view",
+      "description": "Ось Z горизонтальна, +Z вправо, +Y вверх; взгляд вдоль +X. Левый торец — база Z=0. Верхняя половина показана в продольном разрезе."
+    },
+    {
+      "id": "v2",
+      "label": "Верхнее правое сечение",
+      "kind": "section",
+      "description": "Поперечное сечение большого паза справа от базы Z=0; +Y вверх. Взгляд вдоль Z, знак направления не обозначен."
+    },
+    {
+      "id": "v3",
+      "label": "Нижнее торцевое сечение",
+      "kind": "section",
+      "description": "Поперечное сечение пары меньших пазов у левой части от базы Z=0; +Y вверх. Взгляд вдоль Z, знак направления не обозначен."
+    }
+  ],
+  "coordinates": {
+    "origin": "Центр левого торца продольного вида; ось наружного цилиндра проходит через X=0, Y=0; левый торец Z=0.",
+    "axis_z": "+Z вправо на продольном виде, от пары меньших пазов к большому. Большой паз обращён к +Y, его середина в YZ; меньшие пазы обращены к +Y и -Y.",
+    "front_view_id": "v1",
+    "status": "observed"
+  },
+  "features": [
+    {
+      "id": "f1",
+      "kind": "cylinder",
+      "description": "Наружный цилиндр вала с плоскими торцами, перпендикулярными основной оси.",
+      "view_ids": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f2",
+      "kind": "segment_keyseat_group",
+      "description": "Пара противоположных меньших сегментных пазов; дуговые продольные профили, параллельные боковые стенки и скругления у дна.",
+      "view_ids": [
+        "v1",
+        "v3"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f3",
+      "kind": "segment_keyseat",
+      "description": "Большой сегментный паз; дуговой продольный профиль, параллельные боковые стенки и скругления у дна.",
+      "view_ids": [
+        "v1",
+        "v2"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f4",
+      "kind": "datum_axis",
+      "description": "База А обозначена на продолжении оси наружного цилиндра.",
+      "view_ids": [
+        "v1"
+      ],
+      "status": "observed"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "d1",
+      "name": "Длина вала",
+      "raw": "120",
+      "value": 120.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f1",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d2",
+      "name": "Расстояние от левого торца до середины меньших пазов",
+      "raw": "30",
+      "value": 30.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f2",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d3",
+      "name": "Расстояние от середины большого паза до правого торца",
+      "raw": "30",
+      "value": 30.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f3",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d4",
+      "name": "Диаметр окружности продольного профиля меньших пазов",
+      "raw": "⌀25",
+      "value": 25.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f2",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d5",
+      "name": "Диаметр окружности продольного профиля большого паза",
+      "raw": "⌀50",
+      "value": 50.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f3",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d6",
+      "name": "Наружный диаметр в сечении большого паза",
+      "raw": "⌀40h7 -0,025",
+      "value": 40.0,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f1",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d7",
+      "name": "Ширина большого паза",
+      "raw": "6H9 +0,030",
+      "value": 6.0,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f3",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d8",
+      "name": "Глубина большого паза",
+      "raw": "15 +0,3",
+      "value": 15.0,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f3",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d9",
+      "name": "Радиус сопряжения дна и стенок большого паза",
+      "raw": "R0,25",
+      "value": 0.25,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f3",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d10",
+      "name": "Допуск симметричности большого паза относительно базы А",
+      "raw": "≡ | Т/2 0,016 | А",
+      "value": 0.016,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f3",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d11",
+      "name": "Наружный диаметр в сечении меньших пазов",
+      "raw": "⌀40h7 -0,025",
+      "value": 40.0,
+      "unit": "mm",
+      "view_id": "v3",
+      "feature_id": "f1",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d12",
+      "name": "Ширина меньших пазов",
+      "raw": "6H9 +0,030",
+      "value": 6.0,
+      "unit": "mm",
+      "view_id": "v3",
+      "feature_id": "f2",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d13",
+      "name": "Глубина меньших пазов",
+      "raw": "7 +0,3",
+      "value": 7.0,
+      "unit": "mm",
+      "view_id": "v3",
+      "feature_id": "f2",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d14",
+      "name": "Радиус сопряжения дна и стенок меньших пазов",
+      "raw": "R0,25",
+      "value": 0.25,
+      "unit": "mm",
+      "view_id": "v3",
+      "feature_id": "f2",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d15",
+      "name": "Допуск симметричности меньших пазов относительно базы А",
+      "raw": "≡ | Т/2 0,016 | А",
+      "value": 0.016,
+      "unit": "mm",
+      "view_id": "v3",
+      "feature_id": "f2",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d16",
+      "name": "Количество меньших пазов",
+      "raw": "2 паза",
+      "value": 2.0,
+      "unit": "count",
+      "view_id": "v3",
+      "feature_id": "f2",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    }
+  ],
+  "relations": [
+    {
+      "feature_ids": [
+        "f1",
+        "f4"
+      ],
+      "description": "Ось цилиндра совпадает с базой А и осью Z.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f1",
+        "f2"
+      ],
+      "description": "Меньшие пазы расположены на противоположных сторонах цилиндра при одном осевом положении; срединные плоскости совпадают с YZ.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f1",
+        "f3"
+      ],
+      "description": "Большой паз открыт со стороны +Y; глубина отсчитывается от наружной поверхности к -Y.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f1",
+        "f2"
+      ],
+      "description": "Глубины меньших пазов отсчитываются от соответствующей наружной поверхности к оси: верхнего к -Y, нижнего к +Y.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f2",
+        "f4"
+      ],
+      "description": "Рамка симметричности относится к срединным плоскостям меньших пазов относительно базы А.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f3",
+        "f4"
+      ],
+      "description": "Рамка симметричности относится к срединной плоскости большого паза относительно базы А.",
+      "status": "observed"
+    }
+  ],
+  "general_notes": [],
+  "unresolved": [
+    "Направления торцевых взглядов вдоль +Z или -Z не обозначены; соответственно знак X по горизонтали торцевых сечений не установлен.",
+    "Линии положения поперечных сечений на продольном виде не обозначены."
+  ]
+}

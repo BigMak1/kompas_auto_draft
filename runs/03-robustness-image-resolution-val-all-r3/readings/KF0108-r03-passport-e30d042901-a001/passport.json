@@ -1,0 +1,309 @@
+{
+  "schema_version": "drawing-passport-2",
+  "views": [
+    {
+      "id": "v1",
+      "label": "Продольный разрез",
+      "kind": "section",
+      "description": "Плоскость YZ; взгляд вдоль +X. +Z вправо, +Y вверх; левый глухой торец — Z=0, открытый торец справа."
+    },
+    {
+      "id": "v2",
+      "label": "Торцевой профиль отверстия и паза",
+      "kind": "view",
+      "description": "Взгляд с открытого торца вдоль −Z; +Y вверх, +X вправо. Наружный контур детали не показан."
+    },
+    {
+      "id": "v3",
+      "label": "Примечания под разрезом",
+      "kind": "other",
+      "description": "Размерные указания к фаскам, полости, поперечному отверстию и пазу."
+    }
+  ],
+  "coordinates": {
+    "origin": "Пересечение оси наружного цилиндра с левым глухим торцом продольного разреза; Z=0, X=Y=0.",
+    "axis_z": "+Z вправо на продольном разрезе, к открытому торцу осевой полости. Паз обращён к +Y; его середина в YZ. Поперечное отверстие входит со стороны +Y.",
+    "front_view_id": "v1",
+    "status": "observed"
+  },
+  "features": [
+    {
+      "id": "f1",
+      "kind": "outer_cylinder",
+      "description": "Наружный цилиндр с плоскими торцами.",
+      "view_ids": [
+        "v1"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f2",
+      "kind": "blind_axial_bore",
+      "description": "Соосная цилиндрическая полость, открытая со стороны +Z; цилиндрическая поверхность обозначена базой A.",
+      "view_ids": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f3",
+      "kind": "conical_bottom",
+      "description": "Коническое дно полости; вершина обращена к −Z.",
+      "view_ids": [
+        "v1",
+        "v3"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f4",
+      "kind": "internal_keyway",
+      "description": "Продольный внутренний шпоночный паз со стороны +Y, открытый на правом торце.",
+      "view_ids": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f5",
+      "kind": "radial_hole",
+      "description": "Поперечное отверстие от наружной поверхности со стороны +Y до осевой полости.",
+      "view_ids": [
+        "v1",
+        "v3"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f6",
+      "kind": "profile_fillets",
+      "description": "Скругления профиля шпоночного паза; точные сопрягаемые участки не установлены.",
+      "view_ids": [
+        "v2"
+      ],
+      "status": "hypothesis"
+    },
+    {
+      "id": "f7",
+      "kind": "chamfers",
+      "description": "Наружные фаски по текстовому указанию; полный состав обработанных кромок не установлен.",
+      "view_ids": [
+        "v3"
+      ],
+      "status": "observed"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "d1",
+      "name": "Наружный диаметр",
+      "raw": "⌀60",
+      "value": 60.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f1",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d2",
+      "name": "Общая длина",
+      "raw": "95",
+      "value": 95.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f1",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d3",
+      "name": "Диаметр осевой полости",
+      "raw": "⌀32H7(+0,025)",
+      "value": 32.0,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f2",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d4",
+      "name": "Глубина цилиндрической части от открытого торца вдоль −Z",
+      "raw": "43",
+      "value": 43.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f2",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d5",
+      "name": "Угол при вершине конического дна",
+      "raw": "120°",
+      "value": 120.0,
+      "unit": "degree",
+      "view_id": "v3",
+      "feature_id": "f3",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d6",
+      "name": "Диаметр поперечного отверстия",
+      "raw": "⌀10",
+      "value": 10.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f5",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d7",
+      "name": "Расстояние от базы Z=0 до оси поперечного отверстия вдоль +Z",
+      "raw": "52",
+      "value": 52.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f5",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d8",
+      "name": "Ширина шпоночного паза",
+      "raw": "10JS9(±0,018)",
+      "value": 10.0,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f4",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d9",
+      "name": "Расстояние по Y от нижней образующей отверстия до дна паза",
+      "raw": "35,3 +0,2",
+      "value": 35.3,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f4",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d10",
+      "name": "Радиус скруглений профиля паза",
+      "raw": "R0,4",
+      "value": 0.4,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f6",
+      "reading_status": "observed",
+      "binding_status": "hypothesis"
+    },
+    {
+      "id": "d11",
+      "name": "Допуск симметричности паза относительно базы A",
+      "raw": "≡ Т/2 0,016 A",
+      "value": 0.016,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f4",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d12",
+      "name": "Размер наружных фасок",
+      "raw": "1×45°",
+      "value": 1.0,
+      "unit": "mm",
+      "view_id": "v3",
+      "feature_id": "f7",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d13",
+      "name": "Угол наружных фасок",
+      "raw": "1×45°",
+      "value": 45.0,
+      "unit": "degree",
+      "view_id": "v3",
+      "feature_id": "f7",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    }
+  ],
+  "relations": [
+    {
+      "feature_ids": [
+        "f1",
+        "f2",
+        "f3"
+      ],
+      "description": "Наружный цилиндр, осевая полость и её коническое дно соосны Z.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f2",
+        "f3"
+      ],
+      "description": "Конус непосредственно замыкает цилиндрическую полость со стороны −Z.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f2",
+        "f4"
+      ],
+      "description": "Паз проходит на всю длину цилиндрической части полости.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f4",
+        "f5"
+      ],
+      "description": "Ось поперечного отверстия лежит в средней плоскости паза YZ и направлена от +Y внутрь детали.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f2",
+        "f5"
+      ],
+      "description": "Поперечное отверстие сообщается с осевой полостью.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f2",
+        "f4"
+      ],
+      "description": "База A — ось цилиндрической поверхности отверстия; к ней отнесена симметричность паза.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f4",
+        "f6"
+      ],
+      "description": "Радиусная выноска относится к переходу профиля паза.",
+      "status": "hypothesis"
+    }
+  ],
+  "general_notes": [],
+  "unresolved": [
+    "Полный текст указания о фасках читается недостаточно уверенно; дополнительные кромки, помимо наружных, не установлены.",
+    "Точные углы профиля паза, к которым относится радиусная выноска, требуют уточнения."
+  ]
+}

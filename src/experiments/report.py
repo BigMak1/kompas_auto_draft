@@ -354,7 +354,18 @@ def aggregate(rows: list[dict], study: dict) -> dict:
             if a["validity"] is not None and b["validity"] is not None
             else None
         )
-        if df > 0 and di >= 0 and (dv is None or dv >= 0):
+        is_robustness = (
+            variants_cfg.get(cand, {}).get("role") == "robustness"
+            or variants_cfg.get(ctrl, {}).get("role") == "robustness"
+        )
+        if is_robustness:
+            if abs(di) < 0.01 and abs(df) < 0.01:
+                conclusion = "Метрики устойчивы к изменению уровня фактора (|Δ| < 0.01)"
+            elif di < 0 and df < 0:
+                conclusion = "Монотонное снижение качества при усилении искажения"
+            else:
+                conclusion = "Немонотонная реакция (определяется долей дискретных сбоев сборки)"
+        elif df > 0 and di >= 0 and (dv is None or dv >= 0):
             conclusion = "Критерий улучшения выполнен (IoU, F-score и валидность не хуже базы)"
         elif di * df < 0 or (df > 0 and dv is not None and dv < 0):
             conclusion = "Компромисс между метриками или валидностью"
@@ -391,12 +402,14 @@ def physical_usage(directory: Path) -> dict:
             if record.get("reading_path"):
                 shared = read_record(directory / record["reading_path"]).get("seconds", 0.0)
             elapsed.append(max(0.0, record["seconds"] - shared) if record["status"] != "started" else None)
+    known_calls = [u for u in calls if u is not None]
+    known_elapsed = [v for v in elapsed if v is not None]
     return {
         "attempted_stages": len(calls),
-        "stages_with_usage": sum(u is not None for u in calls),
-        "seconds": sum(elapsed) if all(v is not None for v in elapsed) else None,
+        "stages_with_usage": len(known_calls),
+        "seconds": sum(known_elapsed) if (not elapsed or known_elapsed) else None,
         **{
-            key: sum(u[key] for u in calls) if all(u is not None for u in calls) else None
+            key: sum(u[key] for u in known_calls) if (not calls or known_calls) else None
             for key in ("input_tokens", "output_tokens")
         },
         "note": "Общий этап чтения учтён физически один раз; включены все технические попытки.",
@@ -439,7 +452,12 @@ def report_study(root: Path, name: str) -> dict:
 
     cfg = study["config"]
     variants_cfg = cfg["variants"]
-    role_names = {"baseline": "Baseline", "improvement": "Улучшение", "ablation": "Абляция"}
+    role_names = {
+        "baseline": "Baseline",
+        "improvement": "Улучшение",
+        "ablation": "Абляция",
+        "robustness": "Устойчивость",
+    }
     val_label = "формальная валидация val" if study["formal_validation"] else "отладочный/частичный прогон"
     completeness = (
         "**полная оценка**" if summary["complete"] else "**неполная оценка (выводы предварительные)**"
@@ -481,9 +499,14 @@ def report_study(root: Path, name: str) -> dict:
             f"{_fmt(res['validity'])} | {_fmt(res['seconds_mean'])} | {_fmt(res['output_tokens_mean'])} |"
         )
 
+    section3_title = (
+        "## 3. Сравнение уровней устойчивости"
+        if variants_cfg and all(v.get("role") == "robustness" for v in variants_cfg.values())
+        else "## 3. Абляции и парные сравнения"
+    )
     lines += [
         "",
-        "## 3. Абляции и парные сравнения",
+        section3_title,
         "",
         "| Сравнение | Проверяемый вопрос | Δ IoU | Δ F-score | Δ Валидность | Вывод |",
         "|---|---|---:|---:|---:|---|",
@@ -501,11 +524,15 @@ def report_study(root: Path, name: str) -> dict:
     passport_variants = [
         f"`{key}`" for key, v_cfg in variants_cfg.items() if v_cfg["prompts"].get("passport")
     ]
+    has_perturbations = any(v_cfg.get("perturbation") for v_cfg in variants_cfg.values())
     shared_passport_line = (
         f"- **Общий паспорт для абляции:** {', '.join(passport_variants[:-1])} и "
         f"{passport_variants[-1]} используют один и тот же "
         "артефакт `passport.json` внутри пары `(pair_id, repeat)`."
-        if len(passport_variants) >= 2
+        if len(passport_variants) >= 2 and not has_perturbations
+        else "- **Изоляция этапа чтения при искажениях:** каждый уровень искажения входного PNG формирует "
+        "собственный независимый артефакт чтения внутри пары `(pair_id, repeat)`."
+        if has_perturbations
         else "- **Общий этап чтения:** повторное использование артефактов чтения "
         "дедуплицируется внутри пары `(pair_id, repeat)`."
     )

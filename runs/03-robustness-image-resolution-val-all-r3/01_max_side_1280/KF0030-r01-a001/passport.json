@@ -1,0 +1,743 @@
+{
+  "schema_version": "drawing-passport-2",
+  "views": [
+    {
+      "id": "v1",
+      "label": "Продольный разрез слева",
+      "kind": "section",
+      "description": "Плоскость YZ; +Z вправо, +Y вверх; взгляд со стороны −X. Левый крайний торец фланца — база Z=0."
+    },
+    {
+      "id": "v2",
+      "label": "Торцевой вид",
+      "kind": "view",
+      "description": "Взгляд от базы вдоль +Z; +X влево, +Y вверх. Верхнее отверстие с цековкой лежит на +Y."
+    },
+    {
+      "id": "v3",
+      "label": "Б (5:1)",
+      "kind": "detail",
+      "description": "Увеличенный профиль внутренней кольцевой канавки; осевое направление вправо соответствует +Z. Таблиц геометрии нет."
+    }
+  ],
+  "coordinates": {
+    "origin": "Центр оси детали на левом крайнем торце широкого фланца; Z=0, X=Y=0.",
+    "axis_z": "Общая ось фланца и центрального отверстия; +Z направлен к выступающей втулочной части, вправо на разрезе.",
+    "front_view_id": "v2",
+    "status": "observed"
+  },
+  "features": [
+    {
+      "id": "f1",
+      "kind": "flange",
+      "description": "Широкий цилиндрический фланец у базы.",
+      "view_ids": [
+        "v1",
+        "v2"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f2",
+      "kind": "hub",
+      "description": "Наружная втулочная часть со стороны +Z.",
+      "view_ids": [
+        "v1",
+        "v2"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f3",
+      "kind": "coaxial_recess",
+      "description": "Входная расточка центрального отверстия со стороны базы.",
+      "view_ids": [
+        "v1",
+        "v2"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f4",
+      "kind": "coaxial_bore",
+      "description": "Наименьшая ступень центрального сквозного отверстия.",
+      "view_ids": [
+        "v1",
+        "v2"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f5",
+      "kind": "coaxial_bore",
+      "description": "Средняя ступень центрального отверстия.",
+      "view_ids": [
+        "v1"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f6",
+      "kind": "coaxial_bore",
+      "description": "Расточка центрального отверстия, открытая к правому торцу.",
+      "view_ids": [
+        "v1"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f7",
+      "kind": "annular_groove",
+      "description": "Внутренняя кольцевая канавка Б у начала средней ступени.",
+      "view_ids": [
+        "v1",
+        "v3"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f8",
+      "kind": "circular_pattern",
+      "description": "Общая окружность осей крепежных отверстий.",
+      "view_ids": [
+        "v1",
+        "v2"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f9",
+      "kind": "through_hole_group",
+      "description": "Группа гладких сквозных отверстий; одно расположено на +Y.",
+      "view_ids": [
+        "v1",
+        "v2"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f10",
+      "kind": "counterbore_group",
+      "description": "Цековки гладких отверстий, открытые со стороны Z=0.",
+      "view_ids": [
+        "v1",
+        "v2"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f11",
+      "kind": "threaded_hole_group",
+      "description": "Группа сквозных резьбовых отверстий между гладкими.",
+      "view_ids": [
+        "v1",
+        "v2"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f12",
+      "kind": "fillet",
+      "description": "Скругление наружного уступа у основания втулочной части.",
+      "view_ids": [
+        "v1"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f13",
+      "kind": "fillet",
+      "description": "Скругление у дна правой расточки.",
+      "view_ids": [
+        "v1"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f14",
+      "kind": "chamfer_group",
+      "description": "Фаски наружных торцов и выхода средней ступени отверстия.",
+      "view_ids": [
+        "v1"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f15",
+      "kind": "chamfer",
+      "description": "Входная фаска правой расточки со стороны +Z.",
+      "view_ids": [
+        "v1"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f16",
+      "kind": "chamfer_group",
+      "description": "Входные фаски резьбовых отверстий со стороны базы.",
+      "view_ids": [
+        "v1",
+        "v2"
+      ],
+      "status": "observed"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "d1",
+      "name": "Наружный диаметр фланца",
+      "raw": "⌀120",
+      "value": 120.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f1",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d2",
+      "name": "Толщина фланца от базы",
+      "raw": "13",
+      "value": 13.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f1",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d3",
+      "name": "Наружный диаметр втулочной части",
+      "raw": "⌀75",
+      "value": 75.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f2",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d4",
+      "name": "Общая длина от базы до правого торца",
+      "raw": "32",
+      "value": 32.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f2",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d5",
+      "name": "Диаметр входной расточки",
+      "raw": "D75 до Z=2",
+      "value": 75.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f3",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d6",
+      "name": "Конечная координата входной расточки",
+      "raw": "D75 до Z=2",
+      "value": 2.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f3",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d7",
+      "name": "Диаметр наименьшей ступени",
+      "raw": "⌀45",
+      "value": 45.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f4",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d8",
+      "name": "Конечная координата наименьшей ступени",
+      "raw": "D45 до Z=7",
+      "value": 7.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f4",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d9",
+      "name": "Диаметр средней ступени",
+      "raw": "⌀55",
+      "value": 55.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f5",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d10",
+      "name": "Конечная координата средней ступени",
+      "raw": "D55 до Z=22",
+      "value": 22.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f5",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d11",
+      "name": "Диаметр правой расточки",
+      "raw": "⌀62",
+      "value": 62.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f6",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d12",
+      "name": "Начальная координата правой расточки",
+      "raw": "D62 от Z=22 до правого торца Z=32.",
+      "value": 22.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f6",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d13",
+      "name": "Конечная координата правой расточки",
+      "raw": "D62 от Z=22 до правого торца Z=32.",
+      "value": 32.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f6",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d14",
+      "name": "Начальная координата канавки",
+      "raw": "Канавка Б начинается при Z=7.",
+      "value": 7.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f7",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d15",
+      "name": "Осевая ширина канавки",
+      "raw": "3",
+      "value": 3.0,
+      "unit": "mm",
+      "view_id": "v3",
+      "feature_id": "f7",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d16",
+      "name": "Диаметр дна канавки",
+      "raw": "⌀55,5",
+      "value": 55.5,
+      "unit": "mm",
+      "view_id": "v3",
+      "feature_id": "f7",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d17",
+      "name": "Радиус левого сопряжения профиля канавки",
+      "raw": "R1",
+      "value": 1.0,
+      "unit": "mm",
+      "view_id": "v3",
+      "feature_id": "f7",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d18",
+      "name": "Радиус правого сопряжения профиля канавки",
+      "raw": "R0,5",
+      "value": 0.5,
+      "unit": "mm",
+      "view_id": "v3",
+      "feature_id": "f7",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d19",
+      "name": "Угол правого участка профиля канавки к осевому направлению",
+      "raw": "45°",
+      "value": 45.0,
+      "unit": "degree",
+      "view_id": "v3",
+      "feature_id": "f7",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d20",
+      "name": "Радиус наружного уступа",
+      "raw": "Уступ наружный D75: R0,5",
+      "value": 0.5,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f12",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d21",
+      "name": "Радиус у дна правой расточки",
+      "raw": "дно D62: R0,1.",
+      "value": 0.1,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f13",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d22",
+      "name": "Размер фасок наружных торцов и выхода средней ступени",
+      "raw": "Наружные торцы и выход D55: фаски 1x45°.",
+      "value": 1.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f14",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d23",
+      "name": "Угол фасок наружных торцов и выхода средней ступени",
+      "raw": "Наружные торцы и выход D55: фаски 1x45°.",
+      "value": 45.0,
+      "unit": "degree",
+      "view_id": "v1",
+      "feature_id": "f14",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d24",
+      "name": "Осевая длина входной фаски справа",
+      "raw": "Вход D62 справа: 0,5x30° вдоль оси.",
+      "value": 0.5,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f15",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d25",
+      "name": "Угол входной фаски справа к оси",
+      "raw": "Вход D62 справа: 0,5x30° вдоль оси.",
+      "value": 30.0,
+      "unit": "degree",
+      "view_id": "v1",
+      "feature_id": "f15",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d26",
+      "name": "Диаметр входа правой фаски",
+      "raw": "Входной диаметр справа D62,577350.",
+      "value": 62.57735,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f15",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d27",
+      "name": "Количество осей крепежа",
+      "raw": "6 осей крепежа на D96, через 60°.",
+      "value": 6.0,
+      "unit": "count",
+      "view_id": "v2",
+      "feature_id": "f8",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d28",
+      "name": "Диаметр окружности осей крепежа",
+      "raw": "6 осей крепежа на D96, через 60°.",
+      "value": 96.0,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f8",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d29",
+      "name": "Угловой шаг осей крепежа",
+      "raw": "6 осей крепежа на D96, через 60°.",
+      "value": 60.0,
+      "unit": "degree",
+      "view_id": "v2",
+      "feature_id": "f8",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d30",
+      "name": "Количество гладких отверстий",
+      "raw": "3 отв. D8,4 сквозные: верхнее и через 120°.",
+      "value": 3.0,
+      "unit": "count",
+      "view_id": "v2",
+      "feature_id": "f9",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d31",
+      "name": "Диаметр гладких отверстий",
+      "raw": "3 отв. D8,4 сквозные: верхнее и через 120°.",
+      "value": 8.4,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f9",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d32",
+      "name": "Угловой шаг гладких отверстий от верхнего",
+      "raw": "3 отв. D8,4 сквозные: верхнее и через 120°.",
+      "value": 120.0,
+      "unit": "degree",
+      "view_id": "v2",
+      "feature_id": "f9",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d33",
+      "name": "Диаметр цековок",
+      "raw": "Их цековки D14 глубиной 9 слева.",
+      "value": 14.0,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f10",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d34",
+      "name": "Глубина цековок от базы вдоль +Z",
+      "raw": "Их цековки D14 глубиной 9 слева.",
+      "value": 9.0,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f10",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d35",
+      "name": "Количество резьбовых отверстий",
+      "raw": "Остальные 3 отв. M8x1,25 сквозные.",
+      "value": 3.0,
+      "unit": "count",
+      "view_id": "v2",
+      "feature_id": "f11",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d36",
+      "name": "Номинальный диаметр метрической резьбы",
+      "raw": "M8x1,25",
+      "value": 8.0,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f11",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d37",
+      "name": "Шаг метрической резьбы",
+      "raw": "M8x1,25",
+      "value": 1.25,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f11",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d38",
+      "name": "Диаметр условного представления резьбы",
+      "raw": "Резьбы в 3D условные (D6,64684).",
+      "value": 6.64684,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f11",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d39",
+      "name": "Размер входных фасок резьбовых отверстий",
+      "raw": "Входные фаски M8: 1,6x45° слева.",
+      "value": 1.6,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f16",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d40",
+      "name": "Угол входных фасок резьбовых отверстий",
+      "raw": "Входные фаски M8: 1,6x45° слева.",
+      "value": 45.0,
+      "unit": "degree",
+      "view_id": "v2",
+      "feature_id": "f16",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    }
+  ],
+  "relations": [
+    {
+      "feature_ids": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7"
+      ],
+      "description": "Соосны основной оси Z.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f1",
+        "f2"
+      ],
+      "description": "Втулочная часть продолжается от правой стороны фланца до крайнего правого торца.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f3",
+        "f4",
+        "f5",
+        "f6"
+      ],
+      "description": "Последовательные ступени сквозного центрального канала от базы к +Z; соседние ступени имеют общие торцевые границы.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f5",
+        "f7"
+      ],
+      "description": "Канавка начинается у левой границы средней ступени и направлена вдоль +Z.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f8",
+        "f1"
+      ],
+      "description": "Окружность крепежа концентрична фланцу; оси отверстий параллельны Z.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f8",
+        "f9",
+        "f11"
+      ],
+      "description": "Гладкие и резьбовые отверстия чередуются на общей окружности; верхняя ось принадлежит гладкому отверстию.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f9",
+        "f10"
+      ],
+      "description": "Каждое гладкое отверстие имеет соосную цековку со стороны базы; сквозной участок выходит на заднюю сторону фланца.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f11",
+        "f16"
+      ],
+      "description": "Фаски находятся на входах резьбовых отверстий со стороны базы; отверстия выходят на заднюю сторону фланца.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f1",
+        "f2",
+        "f12"
+      ],
+      "description": "Скругление сопрягает задний торец фланца с наружной поверхностью втулочной части.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f5",
+        "f6",
+        "f13"
+      ],
+      "description": "Скругление расположено у кольцевого дна правой расточки.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f6",
+        "f15"
+      ],
+      "description": "Входная фаска раскрывается к правому крайнему торцу.",
+      "status": "observed"
+    }
+  ],
+  "general_notes": [
+    {
+      "raw": "Осевые глубины от левого торца (Z=0):",
+      "view_id": "v1",
+      "status": "observed"
+    },
+    {
+      "raw": "Винтовые витки крепежа не строить.",
+      "view_id": "v2",
+      "status": "observed"
+    }
+  ],
+  "unresolved": [
+    "Примечание о фасках наружных торцов не перечисляет конкретные наружные кромки.",
+    "Допуски геометрических размеров и класс точности резьбы на представленном листе не указаны."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "protocol": "mesh-fixed-pose-v1",
+  "status": "generation_failed",
+  "iou": 0.0,
+  "f_score": 0.0,
+  "parameters": {
+    "surface_samples": 8192,
+    "seed": 20261107,
+    "tau_relative": 0.01,
+    "intersection_roundoff_relative": 1e-06,
+    "units": "mm",
+    "alignment": "identity",
+    "distance": "point_to_triangle",
+    "intersection": "manifold"
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "trimesh": "4.12.2",
+    "rtree": "1.4.1",
+    "manifold3d": "3.5.4"
+  },
+  "evaluator_sha256": "eb67d551f0c72ac45548a747c11d24ab78c483cc39c8cca5f4396fcc8a7514e2",
+  "reference": {
+    "name": "KF0111.stl",
+    "sha256": "6e5bb4a762f0073dcc9d8461c6e760d4c56daa651d12126210368b52b104a0f1"
+  },
+  "study_fingerprint": "ddbe33e8953a225a9b932f47a09bff90a623991227f0223e17b4471eeaa00bee",
+  "record_sha256": "ac6b7372ddf0154b9c2f6760d0d2aeb5f9c97f553de67119fde03e95c6911fe2"
+}

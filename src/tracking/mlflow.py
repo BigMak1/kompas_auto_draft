@@ -326,6 +326,9 @@ def ensure_study_and_variant_runs(
             "role": variant["role"],
             "ablation_of": str(variant.get("ablation_of") or "none"),
         }
+        if variant.get("perturbation"):
+            for p_key, p_val in variant["perturbation"].items():
+                variant_params[f"perturbation.{p_key}"] = str(p_val)
         for role, rel_path in variant["prompts"].items():
             snap = prompt_snapshot[rel_path]
             variant_params[f"prompt.{role}.path"] = rel_path

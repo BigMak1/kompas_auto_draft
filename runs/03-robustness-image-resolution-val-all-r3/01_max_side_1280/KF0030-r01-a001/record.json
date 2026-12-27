@@ -1,0 +1,90 @@
+{
+  "pair_id": "KF0030",
+  "repeat": 1,
+  "variant": "01_max_side_1280",
+  "kind": "route",
+  "status": "failed",
+  "stage": "cad",
+  "input": {
+    "name": "KF0030.png",
+    "sha256": "2314fecf9bc132dc29fd13a5694faa043a1ba1668bc95b0fff99b9d10ada8757",
+    "original_bytes": 135938,
+    "original_size": [
+      2487,
+      1761
+    ],
+    "sent_size": [
+      1280,
+      906
+    ],
+    "mode": "RGB",
+    "perturbation": {
+      "max_side_override": 1280,
+      "gaussian_noise_std": 0.0,
+      "jpeg_quality": null,
+      "seed": 20261128
+    },
+    "sent_bytes": 312226,
+    "sent_sha256": "3731f04ccf5efe27767ed18cea08d147144db247d59439abfef4ae5c76121b21",
+    "resized": true
+  },
+  "orientation": "Ось фланца и центрального отверстия совпадает с Z, её центр в XY — (0, 0). База Z=0 — левый крайний торец широкого фланца на продольном разрезе слева, со входами цековок, согласно примечанию на листе. +Z идёт вправо по разрезу, к выступающей втулочной части. Ось самого верхнего отверстия с цековкой на торцевом виде находится на положительной полуоси Y (X=0). Этот вид показан от базы вдоль +Z: +X влево, +Y вверх.",
+  "seconds": 142.5284460000039,
+  "cad_builds": 1,
+  "usage": {
+    "input_tokens": 11335,
+    "output_tokens": 9048
+  },
+  "trace_id": "tr-c116012ca494bb7cbf99eebba1648295",
+  "reading_path": "readings/KF0030-r01-passport-3731f04ccf-a001",
+  "reading_sha256": "8806556c0ccc175ea5becd1df1623adf8e50f23f5efb8c6f793aa3af175ba672",
+  "reading_trace_id": "tr-9a033d91bb0d060601e0393344687980",
+  "llm_started": true,
+  "llm": {
+    "status": "success",
+    "usage": {
+      "input_tokens": 7670,
+      "input_tokens_details": {
+        "cache_write_tokens": 7667,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 7667
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 2939,
+      "output_tokens_details": {
+        "reasoning_tokens": 868
+      },
+      "total_tokens": 10609
+    },
+    "http_responses": 1,
+    "request_id": "req_ac9f652221e94d81af0e7a8e3dfbaf71",
+    "http_status": 200,
+    "response_id": "resp_035b1a5760413216016b0aaf2e75c887d2994e97c71cc84b58",
+    "response_status": "completed",
+    "returned_model": "gpt-6.1-sol",
+    "api_error": null,
+    "incomplete_details": null,
+    "seconds": 46.295127124998544,
+    "trace_id": "tr-c116012ca494bb7cbf99eebba1648295"
+  },
+  "failure_kind": "generation",
+  "error": {
+    "stage": "построение CAD",
+    "type": "ValueError",
+    "message": "Шаг 2: требуется одно корректное объёмное тело",
+    "causes": [],
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/src/cad/worker.py\", line 66, in main\n    result = build(\n             ^^^^^^\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/src/cad/builder.py\", line 76, in build\n    shape, noop_steps = _build_shape_with_info(recipe)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/src/cad/builder.py\", line 59, in _build_shape_with_info\n    raise ValueError(f\"Шаг {index}: требуется одно корректное объёмное тело\")\nValueError: Шаг 2: требуется одно корректное объёмное тело\n"
+  },
+  "files": {
+    "debug/cad/cad.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "debug/error.log": "782686b6da199af00d433bea22ff49cdcfe1cf668cba05bd19c9eecda0490ff4",
+    "debug/llm/request.json": "bd902187cbf9adf5b7d4c5e272403d6a725ad694b013659a9d8642f224c6cc36",
+    "debug/llm/response.json": "e79ff7bf8e0dd4645a058fbb73c2a2aad1f911d47c657692977269a6236f781d",
+    "debug/llm/stage.json": "530d2bc7dce361aa86a0bbc9f7e8147c5ba634a9529dc6c182734b98788ebc64",
+    "passport.json": "391218e6692070ce71df93b58e0fa1c112d1905a9361a9467b73a10888d9cb61",
+    "recipe.json": "d9ffe7789a6837de667ccc1d2bbad616d53383c83daaaf6ca4f95da596f54d49",
+    "run.log": "173e91e95792ed6b519e6b483f8a41f775fe74da24046e804aab52410ac2c067"
+  }
+}

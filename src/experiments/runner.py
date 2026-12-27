@@ -65,13 +65,26 @@ async def run_matrix(
     if not selected:
         raise ValueError(f"В выборке {split} не найдено ни одной подходящей детали")
 
-    images = {
-        item["pair_id"]: prepare_image(
-            (root / config.manifest).parent / item["input_png"]["path"],
-            config.agent.image_max_side,
-        )
-        for item in selected
-    }
+    data_root = (root / config.manifest).parent
+    prepared_cache: dict[tuple[str, str], tuple[str, dict]] = {}
+    images: dict[tuple[str, str], tuple[str, dict]] = {}
+    for item in selected:
+        pair_id = item["pair_id"]
+        src_path = data_root / item["input_png"]["path"]
+        for variant_key, variant_cfg in config.variants.items():
+            pert_sig = (
+                variant_cfg.perturbation.model_dump_json()
+                if variant_cfg.perturbation is not None
+                else "clean"
+            )
+            cache_key = (pair_id, pert_sig)
+            if cache_key not in prepared_cache:
+                prepared_cache[cache_key] = prepare_image(
+                    src_path,
+                    config.agent.image_max_side,
+                    variant_cfg.perturbation,
+                )
+            images[(pair_id, variant_key)] = prepared_cache[cache_key]
     orientations = {item["pair_id"]: require_orientation(item) for item in selected}
 
     directory, study = freeze(root, name, config, manifest, split, pairs, repeats)
@@ -83,10 +96,13 @@ async def run_matrix(
         f"деталей {len(selected)}, вариантов {len(config.variants)}, повторов {repeats}, "
         f"параллельность {effective_concurrency}.",
     )
-    for pair_id, (_, info) in images.items():
+    for (pair_id, _), (_, info) in prepared_cache.items():
+        pert = info.get("perturbation")
+        pert_note = f", perturbation={pert}" if pert else ""
         log(
             "PNG",
-            f"{pair_id}: {info['original_size']} → {info['sent_size']}, {info['sent_bytes'] / 1024:.0f} КиБ.",
+            f"{pair_id}: {info['original_size']} → {info['sent_size']}, "
+            f"{info['sent_bytes'] / 1024:.0f} КиБ{pert_note}.",
         )
 
     reading_locks: dict[tuple[str, int, str], asyncio.Lock] = {}
@@ -118,7 +134,7 @@ async def run_matrix(
                 variant_key = job["variant"]
                 variant_cfg = active_config.variants[variant_key]
                 pipeline = get_pipeline(variant_cfg.pipeline)
-                image_b64, image_info = images[job["pair_id"]]
+                image_b64, image_info = images[(job["pair_id"], variant_key)]
                 ctx = PipelineContext(
                     root=root,
                     study_dir=directory,

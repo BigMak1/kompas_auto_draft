@@ -1,0 +1,11 @@
+split,slice_axis,group_key,group_label,parts,parts_count,trials_count,variant,iou_mean,iou_part_std,iou_trial_std,f_score_mean,f_score_part_std,validity,seconds_mean,output_tokens_mean
+dev,family_type,smooth_rotational,Гладкие втулки и кольца,"KF0016,KF0017,KF0018,KF0019,KF0027,KF0031",6,6,03_passport_only,0.997206,0.002123,0.002123,1.0,0.0,1.0,41.75,2966.0
+dev,family_type,smooth_rotational,Гладкие втулки и кольца,"KF0016,KF0017,KF0018,KF0019,KF0027,KF0031",6,6,01_baseline_direct,0.996862,0.002251,0.002251,1.0,0.0,1.0,12.08,792.8
+dev,family_type,gears,Зубчатые колёса,"KF0011,KF0012,KF0025,KF0029",4,4,03_passport_only,0.844787,0.095606,0.095606,0.864187,0.19242,1.0,104.83,8638.2
+dev,family_type,gears,Зубчатые колёса,"KF0011,KF0012,KF0025,KF0029",4,4,01_baseline_direct,0.837524,0.110498,0.110498,0.845006,0.226927,1.0,77.24,5343.2
+dev,aspect_regime,disk_lt_1,L/D < 1.0 (диски/фланцы),"KF0011,KF0012,KF0016,KF0017,KF0018,KF0019,KF0025,KF0027,KF0029,KF0031",10,10,03_passport_only,0.936239,0.096148,0.096148,0.945675,0.131379,1.0,66.98,5234.9
+dev,aspect_regime,disk_lt_1,L/D < 1.0 (диски/фланцы),"KF0011,KF0012,KF0016,KF0017,KF0018,KF0019,KF0025,KF0027,KF0029,KF0031",10,10,01_baseline_direct,0.933127,0.10413,0.10413,0.938002,0.15353,1.0,38.15,2613.0
+dev,drawing_density,compact_le_20,≤ 20 размеров,"KF0016,KF0017,KF0018,KF0019,KF0027,KF0031",6,6,03_passport_only,0.997206,0.002123,0.002123,1.0,0.0,1.0,41.75,2966.0
+dev,drawing_density,compact_le_20,≤ 20 размеров,"KF0016,KF0017,KF0018,KF0019,KF0027,KF0031",6,6,01_baseline_direct,0.996862,0.002251,0.002251,1.0,0.0,1.0,12.08,792.8
+dev,drawing_density,dense_gt_20,> 20 размеров,"KF0011,KF0012,KF0025,KF0029",4,4,03_passport_only,0.844787,0.095606,0.095606,0.864187,0.19242,1.0,104.83,8638.2
+dev,drawing_density,dense_gt_20,> 20 размеров,"KF0011,KF0012,KF0025,KF0029",4,4,01_baseline_direct,0.837524,0.110498,0.110498,0.845006,0.226927,1.0,77.24,5343.2

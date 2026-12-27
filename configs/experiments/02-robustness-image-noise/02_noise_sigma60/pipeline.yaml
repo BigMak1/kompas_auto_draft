@@ -1,0 +1,14 @@
+# Уровень 2 проверки устойчивости к шуму: сильный архивный шум σ=60 на маршруте passport_only.
+pipeline: passport_only
+role: robustness
+label: 02 · Шум σ=60
+description: PNG (гауссов шум σ=60) → паспорт → рецепт → STL (построитель без PNG)
+hypothesis: >
+  Сильный гауссов шум (σ=60 из 255, seed=20261128) размывает контраст тонких размерных линий
+  шириной 1–2 px и дробных запятых, проверяя границу устойчивости этапа чтения паспорта.
+prompts:
+  passport: prompts/drawing_passport.md
+  builder: prompts/cad_builder.md
+perturbation:
+  gaussian_noise_std: 60.0
+  seed: 20261128

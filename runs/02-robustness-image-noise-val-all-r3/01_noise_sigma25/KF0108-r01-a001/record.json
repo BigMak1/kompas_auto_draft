@@ -1,0 +1,90 @@
+{
+  "pair_id": "KF0108",
+  "repeat": 1,
+  "variant": "01_noise_sigma25",
+  "kind": "route",
+  "status": "failed",
+  "stage": "cad",
+  "input": {
+    "name": "KF0108.png",
+    "sha256": "0374fcf418f9d9ca20b739897b23243f1001411d410f33d84490e1461f600fa8",
+    "original_bytes": 105523,
+    "original_size": [
+      2487,
+      1761
+    ],
+    "sent_size": [
+      2487,
+      1761
+    ],
+    "mode": "RGB",
+    "perturbation": {
+      "max_side_override": null,
+      "gaussian_noise_std": 25.0,
+      "jpeg_quality": null,
+      "seed": 20261128
+    },
+    "sent_bytes": 7644259,
+    "sent_sha256": "90892c3398adac76a8349a21d0a5902a1c94f9eb4083199351a08d879d61640d",
+    "resized": false
+  },
+  "orientation": "Ось наружного цилиндра совпадает с Z, её центр в XY — (0, 0). База Z=0 — левый глухой торец продольного разреза; +Z идёт вправо по разрезу, к открытому торцу осевой полости. Внутренний шпоночный паз направлен к +Y; его середина лежит в плоскости YZ. Поперечное отверстие, показанное сверху продольного разреза, входит со стороны +Y.",
+  "seconds": 104.02981300000101,
+  "cad_builds": 1,
+  "usage": {
+    "input_tokens": 9455,
+    "output_tokens": 6181
+  },
+  "trace_id": "tr-c15c46d2516331aec96f9afb65373f24",
+  "reading_path": "readings/KF0108-r01-passport-90892c3398-a001",
+  "reading_sha256": "0cc44fe869a6862227ba76df254ed1214ed18a9e7b92e82bcc1b5a1743ecbe9f",
+  "reading_trace_id": "tr-0ea42d7039325d4a69fe5a0d66de64f2",
+  "llm_started": true,
+  "llm": {
+    "status": "success",
+    "usage": {
+      "input_tokens": 4234,
+      "input_tokens_details": {
+        "cache_write_tokens": 4231,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 4231
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 3356,
+      "output_tokens_details": {
+        "reasoning_tokens": 689
+      },
+      "total_tokens": 7590
+    },
+    "http_responses": 1,
+    "request_id": "req_0419e21a07e24b4b98aea565c578976c",
+    "http_status": 200,
+    "response_id": "resp_0a02f9c7c3266eed016b0aa7a726e887d2ab87d827885e8d2c",
+    "response_status": "completed",
+    "returned_model": "gpt-6.1-sol",
+    "api_error": null,
+    "incomplete_details": null,
+    "seconds": 52.61095495799964,
+    "trace_id": "tr-c15c46d2516331aec96f9afb65373f24"
+  },
+  "failure_kind": "generation",
+  "error": {
+    "stage": "построение CAD",
+    "type": "ValueError",
+    "message": "Шаг 2: требуется одно корректное объёмное тело",
+    "causes": [],
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/src/cad/worker.py\", line 66, in main\n    result = build(\n             ^^^^^^\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/src/cad/builder.py\", line 76, in build\n    shape, noop_steps = _build_shape_with_info(recipe)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mkonovalov/Documents/VS_code_projects/ITMO/ASCON/kompas_auto_draft/src/cad/builder.py\", line 59, in _build_shape_with_info\n    raise ValueError(f\"Шаг {index}: требуется одно корректное объёмное тело\")\nValueError: Шаг 2: требуется одно корректное объёмное тело\n"
+  },
+  "files": {
+    "debug/cad/cad.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "debug/error.log": "9a89f1a12d8f3830ccefa2f8c3387d8757c6f2cd35f41f807581513387aace1b",
+    "debug/llm/request.json": "351f36f1392b16a7caf5c1546dfe7442858cc0a9add50f734b0bf834a988380c",
+    "debug/llm/response.json": "d95be0ecbf142822c9feda6db8923d1234d5013a9efa20770058078e997d594a",
+    "debug/llm/stage.json": "3f91d37f01d981ed2978d570435f4b02fecf3d9772200b70917b78e260da3991",
+    "passport.json": "ea03c7369a4a9a531cb09adee6a349d2c11b34008bdb60dd5a0ca4037920b32d",
+    "recipe.json": "fd3545372004f35e694316ebf24d4f901fcbe48034a772d50a0580179c123bfb",
+    "run.log": "982c11b323faad1ea33cb16060328b0cc5a6d3a89e3568a9b61083bfd065ae4e"
+  }
+}

@@ -1,0 +1,14 @@
+# Уровень 2 проверки устойчивости к разрешению: длинная сторона 768 px (~90 DPI).
+pipeline: passport_only
+role: robustness
+label: 02 · Разрешение 768px
+description: PNG (max_side=768) → паспорт → рецепт → STL (построитель без PNG)
+hypothesis: >
+  Сильное сжатие листа до 768x544 px (~90 DPI, высота цифр ~9 px, индексов ~6 px) находится
+  на границе читаемости дробных значений (15,775; 28,025) и обозначений резьбы/фасок.
+prompts:
+  passport: prompts/drawing_passport.md
+  builder: prompts/cad_builder.md
+perturbation:
+  max_side_override: 768
+  seed: 20261128

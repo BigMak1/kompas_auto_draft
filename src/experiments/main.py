@@ -123,6 +123,24 @@ def main(argv: list[str] | None = None) -> int:
     bld.add_argument("recipe", type=Path, help="Путь к JSON-файлу рецепта")
     bld.add_argument("--config", type=Path, help="YAML-конфиг с секцией cad (по умолчанию 1)")
 
+    diag = commands.add_parser(
+        "diagnose",
+        help="Офлайн-сборка таблиц ошибок, срезов и графиков устойчивости (ДЗ 3) без API",
+    )
+    diag.add_argument("--val-study", default="01-drawing-passport-val-all-r3", help="Базовая серия val")
+    diag.add_argument("--dev-study", default="01-drawing-passport-dev-all-r1", help="Справочная серия dev")
+    diag.add_argument(
+        "--noise-study",
+        default="02-robustness-image-noise-val-all-r3",
+        help="Серия проверки устойчивости к шуму PNG",
+    )
+    diag.add_argument(
+        "--resolution-study",
+        default="03-robustness-image-resolution-val-all-r3",
+        help="Серия проверки устойчивости к разрешению PNG",
+    )
+    diag.add_argument("--output", default="results/hw3-diagnostics", help="Каталог выходных артефактов")
+
     args = parser.parse_args(argv)
     if args.command is None:
         parser.print_help()
@@ -180,6 +198,20 @@ def main(argv: list[str] | None = None) -> int:
                     )
                 )
                 return 0 if succeeded(directory) else 1
+
+        if args.command == "diagnose":
+            from src.experiments.diagnostics import run_diagnostics
+
+            with journal(ROOT, "commands", "diagnose"):
+                run_diagnostics(
+                    ROOT,
+                    val_study_name=args.val_study,
+                    dev_study_name=args.dev_study,
+                    noise_study_name=args.noise_study,
+                    resolution_study_name=args.resolution_study,
+                    output_subdir=args.output,
+                )
+            return 0
 
         if args.command == "build":
             cfg = load_experiment(args.config) if args.config else resolve_experiment(None, None)[1]

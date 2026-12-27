@@ -1,0 +1,835 @@
+{
+  "steps": [
+    {
+      "action": "add",
+      "profile": {
+        "kind": "circle",
+        "x": 0.0,
+        "y": 0.0,
+        "radius": 20.0
+      },
+      "z": 0.0,
+      "depth": 120.0,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 18.901,
+        "width": 6.0,
+        "height": 11.099
+      },
+      "z": 18.543555,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 17.266,
+        "width": 6.0,
+        "height": 12.734
+      },
+      "z": 19.634645,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 16.052,
+        "width": 6.0,
+        "height": 13.948
+      },
+      "z": 20.725735,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 15.105,
+        "width": 6.0,
+        "height": 14.895
+      },
+      "z": 21.816825,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 14.351,
+        "width": 6.0,
+        "height": 15.649
+      },
+      "z": 22.907915,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 13.753,
+        "width": 6.0,
+        "height": 16.247
+      },
+      "z": 23.999005,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 13.287,
+        "width": 6.0,
+        "height": 16.713
+      },
+      "z": 25.090095,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 12.936,
+        "width": 6.0,
+        "height": 17.064
+      },
+      "z": 26.181185,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 12.692,
+        "width": 6.0,
+        "height": 17.308
+      },
+      "z": 27.272275,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 12.548,
+        "width": 6.0,
+        "height": 17.452
+      },
+      "z": 28.363365,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 12.5,
+        "width": 6.0,
+        "height": 17.5
+      },
+      "z": 29.454455,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 12.548,
+        "width": 6.0,
+        "height": 17.452
+      },
+      "z": 30.545545,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 12.692,
+        "width": 6.0,
+        "height": 17.308
+      },
+      "z": 31.636635,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 12.936,
+        "width": 6.0,
+        "height": 17.064
+      },
+      "z": 32.727725,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 13.287,
+        "width": 6.0,
+        "height": 16.713
+      },
+      "z": 33.818815,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 13.753,
+        "width": 6.0,
+        "height": 16.247
+      },
+      "z": 34.909905,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 14.351,
+        "width": 6.0,
+        "height": 15.649
+      },
+      "z": 36.000995,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 15.105,
+        "width": 6.0,
+        "height": 14.895
+      },
+      "z": 37.092085,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 16.052,
+        "width": 6.0,
+        "height": 13.948
+      },
+      "z": 38.183175,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 17.266,
+        "width": 6.0,
+        "height": 12.734
+      },
+      "z": 39.274265,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 18.901,
+        "width": 6.0,
+        "height": 11.099
+      },
+      "z": 40.365355,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 11.099
+      },
+      "z": 18.543555,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 12.734
+      },
+      "z": 19.634645,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 13.948
+      },
+      "z": 20.725735,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 14.895
+      },
+      "z": 21.816825,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 15.649
+      },
+      "z": 22.907915,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 16.247
+      },
+      "z": 23.999005,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 16.713
+      },
+      "z": 25.090095,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 17.064
+      },
+      "z": 26.181185,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 17.308
+      },
+      "z": 27.272275,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 17.452
+      },
+      "z": 28.363365,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 17.5
+      },
+      "z": 29.454455,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 17.452
+      },
+      "z": 30.545545,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 17.308
+      },
+      "z": 31.636635,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 17.064
+      },
+      "z": 32.727725,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 16.713
+      },
+      "z": 33.818815,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 16.247
+      },
+      "z": 34.909905,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 15.649
+      },
+      "z": 36.000995,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 14.895
+      },
+      "z": 37.092085,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 13.948
+      },
+      "z": 38.183175,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 12.734
+      },
+      "z": 39.274265,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": -30.0,
+        "width": 6.0,
+        "height": 11.099
+      },
+      "z": 40.365355,
+      "depth": 1.09109,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 17.801,
+        "width": 6.0,
+        "height": 12.199
+      },
+      "z": 67.08711,
+      "depth": 2.18218,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 14.531,
+        "width": 6.0,
+        "height": 15.469
+      },
+      "z": 69.26929,
+      "depth": 2.18218,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 12.105,
+        "width": 6.0,
+        "height": 17.895
+      },
+      "z": 71.45147,
+      "depth": 2.18218,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 10.209,
+        "width": 6.0,
+        "height": 19.791
+      },
+      "z": 73.63365,
+      "depth": 2.18218,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 8.703,
+        "width": 6.0,
+        "height": 21.297
+      },
+      "z": 75.81583,
+      "depth": 2.18218,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 7.507,
+        "width": 6.0,
+        "height": 22.493
+      },
+      "z": 77.99801,
+      "depth": 2.18218,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 6.573,
+        "width": 6.0,
+        "height": 23.427
+      },
+      "z": 80.18019,
+      "depth": 2.18218,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 5.872,
+        "width": 6.0,
+        "height": 24.128
+      },
+      "z": 82.36237,
+      "depth": 2.18218,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 5.384,
+        "width": 6.0,
+        "height": 24.616
+      },
+      "z": 84.54455,
+      "depth": 2.18218,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 5.095,
+        "width": 6.0,
+        "height": 24.905
+      },
+      "z": 86.72673,
+      "depth": 2.18218,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 5.0,
+        "width": 6.0,
+        "height": 25.0
+      },
+      "z": 88.90891,
+      "depth": 2.18218,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 5.095,
+        "width": 6.0,
+        "height": 24.905
+      },
+      "z": 91.09109,
+      "depth": 2.18218,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 5.384,
+        "width": 6.0,
+        "height": 24.616
+      },
+      "z": 93.27327,
+      "depth": 2.18218,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 5.872,
+        "width": 6.0,
+        "height": 24.128
+      },
+      "z": 95.45545,
+      "depth": 2.18218,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 6.573,
+        "width": 6.0,
+        "height": 23.427
+      },
+      "z": 97.63763,
+      "depth": 2.18218,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 7.507,
+        "width": 6.0,
+        "height": 22.493
+      },
+      "z": 99.81981,
+      "depth": 2.18218,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 8.703,
+        "width": 6.0,
+        "height": 21.297
+      },
+      "z": 102.00199,
+      "depth": 2.18218,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 10.209,
+        "width": 6.0,
+        "height": 19.791
+      },
+      "z": 104.18417,
+      "depth": 2.18218,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 12.105,
+        "width": 6.0,
+        "height": 17.895
+      },
+      "z": 106.36635,
+      "depth": 2.18218,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 14.531,
+        "width": 6.0,
+        "height": 15.469
+      },
+      "z": 108.54853,
+      "depth": 2.18218,
+      "direction": "+Z"
+    },
+    {
+      "action": "cut",
+      "profile": {
+        "kind": "rectangle",
+        "x": -3.0,
+        "y": 17.801,
+        "width": 6.0,
+        "height": 12.199
+      },
+      "z": 110.73071,
+      "depth": 2.18218,
+      "direction": "+Z"
+    }
+  ]
+}

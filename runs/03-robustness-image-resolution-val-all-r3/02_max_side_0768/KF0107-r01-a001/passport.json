@@ -1,0 +1,492 @@
+{
+  "schema_version": "drawing-passport-2",
+  "views": [
+    {
+      "id": "v1",
+      "label": "Продольный разрез",
+      "kind": "section",
+      "description": "Левый торец — база Z=0; +Z направлен вправо. Азимут секущей плоскости относительно +Y не установлен."
+    },
+    {
+      "id": "v2",
+      "label": "Торцевое сечение справа",
+      "kind": "section",
+      "description": "Взгляд со стороны +Z к Z=0; +Y вверх, +X вправо. Шпоночный паз сверху."
+    }
+  ],
+  "coordinates": {
+    "origin": "Центр левого торца продольного разреза; Z=0 со стороны внутренней левой резьбы; центр оси в XY — (0, 0).",
+    "axis_z": "Основная ось втулки; +Z вправо на продольном разрезе, к правому торцу.",
+    "front_view_id": "v1",
+    "status": "observed"
+  },
+  "features": [
+    {
+      "id": "f1",
+      "kind": "body",
+      "description": "Полая цилиндрическая втулка.",
+      "view_ids": [
+        "v1",
+        "v2"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f2",
+      "kind": "outer_cylinder",
+      "description": "Наружная цилиндрическая поверхность; обозначена базой A.",
+      "view_ids": [
+        "v1",
+        "v2"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f3",
+      "kind": "internal_thread",
+      "description": "Внутренняя левая резьба со стороны Z=0.",
+      "view_ids": [
+        "v1"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f4",
+      "kind": "entrance_chamfer",
+      "description": "Входная фаска внутренней резьбы у Z=0.",
+      "view_ids": [
+        "v1"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f5",
+      "kind": "conical_transition",
+      "description": "Внутренний конус от резьбовой зоны к гладкой расточке; расширяется по +Z.",
+      "view_ids": [
+        "v1"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f6",
+      "kind": "cylindrical_bore",
+      "description": "Гладкая внутренняя расточка справа от резьбовой зоны.",
+      "view_ids": [
+        "v1",
+        "v2"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f7",
+      "kind": "entrance_chamfer",
+      "description": "Вход расточки с правого торца; глубина входа отсчитывается против +Z.",
+      "view_ids": [
+        "v1"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f8",
+      "kind": "chamfer_group",
+      "description": "Наружные торцевые фаски.",
+      "view_ids": [
+        "v1"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f9",
+      "kind": "internal_keyway",
+      "description": "Сквозной продольный шпоночный паз в направлении +Y; середина в плоскости YZ.",
+      "view_ids": [
+        "v1",
+        "v2"
+      ],
+      "status": "observed"
+    },
+    {
+      "id": "f10",
+      "kind": "fillet_group",
+      "description": "Скругления углов дна шпоночного паза.",
+      "view_ids": [
+        "v2"
+      ],
+      "status": "observed"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "d1",
+      "name": "Общая длина",
+      "raw": "133",
+      "value": 133.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f1",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d2",
+      "name": "Протяжённость резьбовой зоны от левого торца",
+      "raw": "24; зона от левого торца 0..24",
+      "value": 24.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f3",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d3",
+      "name": "Номинальный диаметр левой резьбы",
+      "raw": "M20LH-7H",
+      "value": 20.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f3",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d4",
+      "name": "Шаг резьбы",
+      "raw": "Резьба М20х2,5 LH",
+      "value": 2.5,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f3",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d5",
+      "name": "Диаметр гладкой расточки",
+      "raw": "⌀22",
+      "value": 22.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f6",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d6",
+      "name": "Наружный диаметр",
+      "raw": "⌀38g6 −0,009/−0,025",
+      "value": 38.0,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f2",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d7",
+      "name": "Ширина шпоночного паза",
+      "raw": "6D10 +0,078/+0,030",
+      "value": 6.0,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f9",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d8",
+      "name": "Расстояние от наружной образующей со стороны +Y до дна паза",
+      "raw": "6 +0,2",
+      "value": 6.0,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f9",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d9",
+      "name": "Радиус углов дна паза",
+      "raw": "R0,25",
+      "value": 0.25,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f10",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d10",
+      "name": "Катет наружных фасок и правого входа",
+      "raw": "Наружные фаски и правый вход 1,6х45°.",
+      "value": 1.6,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f8",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d11",
+      "name": "Угол наружных фасок и правого входа",
+      "raw": "Наружные фаски и правый вход 1,6х45°.",
+      "value": 45.0,
+      "unit": "degree",
+      "view_id": "v1",
+      "feature_id": "f8",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d12",
+      "name": "Диаметр входа слева",
+      "raw": "Слева: вход D22,29368",
+      "value": 22.29368,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f4",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d13",
+      "name": "Катет левой входной фаски",
+      "raw": "фаска 2,5х45° до D17,29368",
+      "value": 2.5,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f4",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d14",
+      "name": "Угол левой входной фаски",
+      "raw": "фаска 2,5х45° до D17,29368",
+      "value": 45.0,
+      "unit": "degree",
+      "view_id": "v1",
+      "feature_id": "f4",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d15",
+      "name": "Малый диаметр левой входной фаски",
+      "raw": "до D17,29368",
+      "value": 17.29368,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f4",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d16",
+      "name": "Угол внутреннего переходного конуса к оси",
+      "raw": "Конус 45° к оси",
+      "value": 45.0,
+      "unit": "degree",
+      "view_id": "v1",
+      "feature_id": "f5",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d17",
+      "name": "Начальная координата переходного конуса",
+      "raw": "от Z=21,5 D17,29368",
+      "value": 21.5,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f5",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d18",
+      "name": "Начальный диаметр переходного конуса",
+      "raw": "от Z=21,5 D17,29368",
+      "value": 17.29368,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f5",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d19",
+      "name": "Конечная координата переходного конуса",
+      "raw": "до Z=23,85316 D22",
+      "value": 23.85316,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f5",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d20",
+      "name": "Конечный диаметр переходного конуса",
+      "raw": "до Z=23,85316 D22",
+      "value": 22.0,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f5",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d21",
+      "name": "Конечная координата гладкой расточки",
+      "raw": "Гладкая расточка D22 до Z131,4",
+      "value": 131.4,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f6",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d22",
+      "name": "Диаметр входа справа",
+      "raw": "вход справа D25,2",
+      "value": 25.2,
+      "unit": "mm",
+      "view_id": "v1",
+      "feature_id": "f7",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d23",
+      "name": "Допуск симметричности паза относительно базы A",
+      "raw": "≡ | Т/2 0,01 | A",
+      "value": 0.01,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f9",
+      "reading_status": "observed",
+      "binding_status": "observed"
+    },
+    {
+      "id": "d24",
+      "name": "Шероховатость поверхностей паза",
+      "raw": "Ra 0,32",
+      "value": 0.00032,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f9",
+      "reading_status": "observed",
+      "binding_status": "hypothesis"
+    },
+    {
+      "id": "d25",
+      "name": "Шероховатость наружной цилиндрической поверхности",
+      "raw": "Ra 0,63",
+      "value": 0.00063,
+      "unit": "mm",
+      "view_id": "v2",
+      "feature_id": "f2",
+      "reading_status": "observed",
+      "binding_status": "hypothesis"
+    }
+  ],
+  "relations": [
+    {
+      "feature_ids": [
+        "f2",
+        "f3",
+        "f5",
+        "f6",
+        "f7"
+      ],
+      "description": "Соосны основной оси Z.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f4",
+        "f3"
+      ],
+      "description": "Левая входная фаска переходит во внутреннюю резьбу.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f3",
+        "f5",
+        "f6"
+      ],
+      "description": "Резьбовая зона соединена с гладкой расточкой внутренним конусом.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f6",
+        "f7"
+      ],
+      "description": "Правый вход соединяет гладкую расточку с правым торцом.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f8",
+        "f7"
+      ],
+      "description": "Размерное примечание о наружных фасках распространяется также на правый вход.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f9",
+        "f1"
+      ],
+      "description": "Паз проходит через всю осевую длину детали.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f9",
+        "f3",
+        "f6"
+      ],
+      "description": "Паз открыт во внутреннюю полость, включая резьбовую и гладкую зоны.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f10",
+        "f9"
+      ],
+      "description": "Скругления принадлежат углам дна паза.",
+      "status": "observed"
+    },
+    {
+      "feature_ids": [
+        "f9",
+        "f2"
+      ],
+      "description": "Средняя плоскость паза нормируется относительно базы A на наружной цилиндрической поверхности.",
+      "status": "observed"
+    }
+  ],
+  "general_notes": [
+    {
+      "raw": "Паз сквозной на всю длину, Z-координаты отсчета от левого торца.",
+      "view_id": "v1",
+      "status": "observed"
+    },
+    {
+      "raw": "Резьба в эталоне с витками; при оценке применять тот же профиль.",
+      "view_id": "v1",
+      "status": "observed"
+    }
+  ],
+  "unresolved": [
+    "Азимут продольного разреза относительно плоскости YZ явно не обозначен.",
+    "Принадлежность указаний шероховатости поверхностям требует уточнения по выноскам.",
+    "Геометрия профиля витков отдельно не изображена; приведены обозначение резьбы и текстовое указание."
+  ]
+}

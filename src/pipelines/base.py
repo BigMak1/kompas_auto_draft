@@ -84,20 +84,22 @@ async def run_shared_reading(
     output_type: type[BaseModel] | None,
     output_filename: str,
 ) -> tuple[Path, dict]:
-    """Гарантирует ровно 1 LLM-вызов на (pair_id, repeat, stage) даже при параллельном старте."""
-    key = (ctx.job["pair_id"], ctx.job["repeat"], stage)
+    """Гарантирует ровно 1 LLM-вызов на (pair_id, repeat, stage) с учётом отпечатка искажения входа."""
+    pert = ctx.image_info.get("perturbation")
+    stage_key = f"{stage}-{ctx.image_info['sent_sha256'][:10]}" if pert else stage
+    key = (ctx.job["pair_id"], ctx.job["repeat"], stage_key)
     lock = ctx.reading_locks.setdefault(key, asyncio.Lock())
     async with lock:
         if key in ctx.reading_cache:
             return ctx.reading_cache[key]
 
-        case = f"{case_name(ctx.job['pair_id'], ctx.job['repeat'])}-{stage}"
+        case = f"{case_name(ctx.job['pair_id'], ctx.job['repeat'])}-{stage_key}"
         destination, existing = begin_attempt(ctx.study_dir / "readings", case, ctx.retry_infrastructure)
         if existing is not None:
             outcome = "успех" if existing["status"] == "success" else "ошибка"
             log(
                 "ЧТЕНИЕ",
-                f"Сохранённый исход ({stage}): {outcome}, {destination.name}. Запрос не повторяется.",
+                f"Сохранённый исход ({stage_key}): {outcome}, {destination.name}. Запрос не повторяется.",
             )
             ctx.reading_cache[key] = (destination, existing)
             return destination, existing
@@ -106,6 +108,7 @@ async def run_shared_reading(
         record: dict[str, Any] = {
             "kind": "reading",
             "stage": stage,
+            "stage_key": stage_key,
             "pair_id": ctx.job["pair_id"],
             "repeat": ctx.job["repeat"],
             "status": "started",
@@ -118,7 +121,7 @@ async def run_shared_reading(
         label = "свободные заметки" if stage == "notes" else "структурированный паспорт"
         instructions = ctx.prompt_text(prompt_role)
 
-        with scope(f"{ctx.job['pair_id']} · чтение ({stage}) · r{ctx.job['repeat']}", logfile=logfile):
+        with scope(f"{ctx.job['pair_id']} · чтение ({stage_key}) · r{ctx.job['repeat']}", logfile=logfile):
             log("ВХОД", f"Читатель получает PNG и подсказку ориентации; результат — {label}.", logfile)
             log(
                 "ЧТЕНИЕ",
@@ -138,7 +141,7 @@ async def run_shared_reading(
                         raw_directory=technical,
                         trace_meta={
                             "kind": "reading",
-                            "stage": stage,
+                            "stage": stage_key,
                             "pair_id": ctx.job["pair_id"],
                             "repeat": ctx.job["repeat"],
                             "attempt": destination.relative_to(ctx.study_dir).as_posix(),
