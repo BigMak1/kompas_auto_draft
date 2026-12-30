@@ -8,6 +8,7 @@ import cadquery as cq
 import trimesh
 from OCP.Bnd import Bnd_Box
 from OCP.BRepBndLib import BRepBndLib
+from OCP.IFSelect import IFSelect_ReturnStatus
 from OCP.Standard import Standard_Failure
 
 from src.core.config import CadSettings
@@ -71,7 +72,13 @@ def build_shape(recipe: Recipe) -> cq.Shape:
     return _build_shape_with_info(recipe)[0]
 
 
-def build(recipe: Recipe, directory: Path, settings: CadSettings) -> dict:
+def build(
+    recipe: Recipe,
+    directory: Path,
+    settings: CadSettings,
+    *,
+    export_step: bool = False,
+) -> dict:
     directory.mkdir(parents=True, exist_ok=True)
     shape, noop_steps = _build_shape_with_info(recipe)
     with tempfile.TemporaryDirectory(dir=directory) as temporary:
@@ -91,8 +98,23 @@ def build(recipe: Recipe, directory: Path, settings: CadSettings) -> dict:
         mesh = trimesh.load_mesh(mesh_path, process=True)
         if not mesh.is_volume:
             raise ValueError("STL не является замкнутой ориентированной объёмной сеткой")
+        step_path = Path(temporary) / "model.step"
+        if export_step:
+            try:
+                step_status = shape.exportStep(str(step_path))
+            except Standard_Failure as error:
+                raise ValueError(f"Ошибка экспорта STEP: {error}") from error
+            if (
+                step_status != IFSelect_ReturnStatus.IFSelect_RetDone
+                or not step_path.is_file()
+                or step_path.stat().st_size == 0
+            ):
+                raise ValueError("Не удалось экспортировать STEP")
         mesh_path.replace(directory / "model.stl")
-    return {
+        if export_step:
+            step_path.replace(directory / "model.step")
+    files = {"model.stl": sha256(directory / "model.stl")}
+    result: dict = {
         "solid_valid": True,
         "body_count": 1,
         "operations": len(recipe.steps),
@@ -100,5 +122,10 @@ def build(recipe: Recipe, directory: Path, settings: CadSettings) -> dict:
         "volume_mm3": shape.Volume(),
         "bounds_mm": bounds(shape),
         "triangles": len(mesh.faces),
-        "files": {"model.stl": sha256(directory / "model.stl")},
+        "files": files,
     }
+    if export_step:
+        step_target = directory / "model.step"
+        files["model.step"] = sha256(step_target)
+        result["step_bytes"] = step_target.stat().st_size
+    return result

@@ -12,7 +12,8 @@
 
 Ключевые материалы репозитория:
 
-- **[ML System Design Document (`docs/ml_system_design_doc.md`)](docs/ml_system_design_doc.md)** — цели, бизнес-требования, архитектура решения, этапы подготовки данных и моделей, сравнение бейзлайна и основной модели, а также план подготовки инженерного пилота в КОМПАС-3D.
+- **[ML System Design Document (`docs/ml_system_design_doc.md`)](docs/ml_system_design_doc.md)** — цели, бизнес-требования, архитектура решения, этапы подготовки данных и моделей, сравнение бейзлайна и основной модели, план пилота и проектирование промышленного внедрения (раздел 4).
+- **[Сервис инференса (`src/service/`)](src/service/app.py)** — FastAPI REST API с экспортом `STEP` + `STL` и карточки проверки, упаковкой в [`Dockerfile`](Dockerfile) / [`docker-compose.yaml`](docker-compose.yaml) и нагрузочным тестированием [`src/service/load_test.py`](src/service/load_test.py).
 - **[Анализ данных (`notebooks/EDA.ipynb`)](notebooks/EDA.ipynb)** — разведочный анализ `dev`-выборки однолистовых пар «чертёж — 3D-модель» из манифеста [`data/manifest.json`](data/manifest.json).
 - **[Отчёт об экспериментах (`EXPERIMENTS.md`)](EXPERIMENTS.md)** — протокол сравнения однопроходного бейзлайна (`01_baseline_direct`) и двухэтапной основной модели со структурированным паспортом чертежа (`03_passport_only`), включая контрольные абляции и разбор ошибок.
 
@@ -36,6 +37,40 @@ uv run poe build KF0030 runs/01-drawing-passport-val-all-r3/03_passport_only/KF0
 
 # 4. Локальный интерфейс MLflow UI (http://127.0.0.1:5000): Runs, Charts, Traces, Sessions, Prompts
 uv run poe tracking
+
+# 5. HTTP-сервис инференса FastAPI (http://127.0.0.1:8000/docs; без OPENAI_API_KEY работает в режиме replay)
+uv run poe serve
+
+# 6. Офлайн нагрузочное тестирование сервиса и пересборка векторных графиков (docs/assets/*.svg)
+uv run poe load-test
+```
+
+### Запуск сервиса инференса (FastAPI / Docker Compose)
+
+Сервис реализует маршрут основной модели `03_passport_only` с входным фильтром `Input Gate`,
+экспортом `model.step` + `model.stl` и генерацией карточки проверки (`card.md` / `card.json`).
+Если переменная `OPENAI_API_KEY` не задана (или передан `KOMPAS_VLM_MODE=replay`), сервис
+воспроизводит ответы `03_passport_only` из `runs/` с реальной компиляцией `CadQuery`.
+
+```bash
+# Вариант А: запуск в Docker Compose (inference-api :8000 + mlflow :5000)
+KOMPAS_VLM_MODE=replay docker compose up --build -d inference-api
+
+# Вариант Б: локальный запуск через uv
+uv run poe serve --host 127.0.0.1 --port 8000 --vlm-mode replay
+
+# Проверка готовности и синхронная генерация STEP + STL по чертежу
+curl -fsS http://127.0.0.1:8000/health
+curl -fsS http://127.0.0.1:8000/ready
+curl -fsS -X POST http://127.0.0.1:8000/api/v1/generate \
+  -F "file=@data/input/KF0030.png" | tee /tmp/job.json
+
+# Асинхронная очередь (основной контракт плагина КОМПАС-3D): POST /jobs → GET /jobs/{id} → artifacts
+JOB_ID=$(curl -fsS -X POST http://127.0.0.1:8000/api/v1/jobs \
+  -F "file=@data/input/KF0030.png" | python3 -c "import sys,json; print(json.load(sys.stdin)['job_id'])")
+curl -fsS "http://127.0.0.1:8000/api/v1/jobs/${JOB_ID}"
+curl -fsS -o /tmp/model.step "http://127.0.0.1:8000/api/v1/jobs/${JOB_ID}/artifacts/model.step"
+curl -fsS "http://127.0.0.1:8000/api/v1/jobs/${JOB_ID}/artifacts/card.md"
 ```
 
 Для нового запуска генерации через OpenAI API скопируйте [env.example](env.example) в `.env` и укажите `OPENAI_API_KEY`:
@@ -65,10 +100,12 @@ uv run poe exp purge --study <study>
 kompas_auto_draft/
 ├── README.md
 ├── EXPERIMENTS.md                          # Подробный отчёт по исследованию №1, абляциям и ошибкам
+├── Dockerfile, docker-compose.yaml         # Контейнерная упаковка сервиса инференса и MLflow
 ├── docs/
-│   └── ml_system_design_doc.md             # ML System Design Doc (цели, методология, модели, пилот)
+│   ├── ml_system_design_doc.md             # ML System Design Doc (цели, методология, пилот, внедрение)
+│   └── assets/                             # Векторные графики нагрузочного тестирования (.svg)
 ├── pyproject.toml, uv.lock                 # Зависимости (uv) и задачи CLI (poe)
-├── env.example                             # Образец .env для OPENAI_API_KEY
+├── env.example                             # Образец .env для OPENAI_API_KEY и настроек сервиса
 ├── configs/
 │   └── experiments/
 │       └── 01-drawing-passport/            # Исследование №1: study.yaml + папка под каждый эксперимент
@@ -94,6 +131,7 @@ kompas_auto_draft/
 │   ├── pipelines/                          # Протокол Pipeline и реестр стратегий
 │   ├── evaluation/                         # Изолированный офлайн-оценщик IoU и F-score@τ
 │   ├── experiments/                        # Async-раннер с дедупликацией чтения, отчёты, графики, CLI
+│   ├── service/                            # FastAPI-сервис (STEP + STL + карточка) и нагрузочный тест
 │   └── tracking/                           # Переносимый локальный MLflow 3.18 (Runs, Traces, Sessions)
 ├── tests/                                  # Полностью офлайн-тесты (включая MockTransport)
 ├── runs/                                   # Артефакты прогонов: recipe.json, model.stl, паспорта, оценки, run.log

@@ -71,6 +71,7 @@ async def request(
     timeout: float,
     raw_directory: Path,
     tracing: bool = False,
+    base_url: str = "https://api.openai.com/v1",
 ) -> dict:
     """Выполняет ровно 1 запрос Responses API и сохраняет обезличенную HTTP-диагностику."""
     started = time.monotonic()
@@ -104,7 +105,7 @@ async def request(
         async with AsyncOpenAI(
             max_retries=0,
             timeout=timeout,
-            base_url="https://api.openai.com/v1",
+            base_url=base_url,
             http_client=DefaultAsyncHttpxClient(
                 event_hooks={"request": [capture_request], "response": [capture_response]}
             ),

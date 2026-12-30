@@ -19,10 +19,15 @@ async def build_recipe(
     technical: Path,
     settings: CadSettings,
     timeout: float,
+    *,
+    export_step: bool = False,
 ) -> dict:
     """Запускает CadQuery в отдельном процессе, чтобы при таймауте можно было его прервать."""
     technical.mkdir(parents=True, exist_ok=True)
-    write_json(technical / "build-input.json", {"recipe": recipe, "settings": settings.model_dump()})
+    write_json(
+        technical / "build-input.json",
+        {"recipe": recipe, "settings": settings.model_dump(), "export_step": export_step},
+    )
     environment = {
         key: value
         for key, value in os.environ.items()
@@ -53,9 +58,11 @@ async def build_recipe(
         result = read_json(result_path)
         if result["status"] == "success":
             atomic(destination / "model.stl", (technical / "model.stl").read_bytes())
+            if export_step and (technical / "model.step").is_file():
+                atomic(destination / "model.step", (technical / "model.step").read_bytes())
         return result
     finally:
-        for name in ("model.stl", "build-input.json", "build-result.json"):
+        for name in ("model.stl", "model.step", "build-input.json", "build-result.json"):
             (technical / name).unlink(missing_ok=True)
 
 
@@ -67,6 +74,7 @@ def main() -> int:
             Recipe.model_validate(request["recipe"]),
             directory,
             CadSettings(**request["settings"]),
+            export_step=bool(request.get("export_step", False)),
         )
         write_json(directory / "build-result.json", {"status": "success", "cad": result})
         return 0
