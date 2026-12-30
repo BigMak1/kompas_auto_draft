@@ -19,6 +19,12 @@ mlflow/*.db-shm
 mlflow/.runtime/
 mlflow/.publishing.db
 
+# SQLite WAL-файлы локального MLflow (коммитится только tracking.db и artifacts/)
+mlflow/*.db-wal
+mlflow/*.db-shm
+mlflow/.runtime/
+mlflow/.publishing.db
+
 # KOMPAS: временные файлы-блокировки открытых документов
 ~$*
 
